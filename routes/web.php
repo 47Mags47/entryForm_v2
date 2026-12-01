@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
+Route::redirect('/', '/dashboard');
+
 ## TEST
 ##################################################
 Route::get('/test', fn() => Inertia::render('test'))->name('test');

@@ -1,21 +1,24 @@
 // DEFAULT
-import { createApp, h } from 'vue';
-import { createInertiaApp, router } from '@inertiajs/vue3';
-import { ZiggyVue, route } from 'ziggy-js';
+import { createApp, h } from 'vue'
+import { createInertiaApp, router } from '@inertiajs/vue3'
+import { ZiggyVue, route } from 'ziggy-js'
 
 // LIBS
 
 // DERECTIVES | HELPERS | RESET
-import * as directives from './directives';
+import * as directives from './directives'
 import './helpers';
 import './reset';
 
-// STYLE
-import '../css/app.css';
-import '../sass/app.sass';
+// VUE
+import { MainLayout } from '@layouts'
 
-globalThis.router = router;
-globalThis.route  = route;
+// STYLES
+import '../css/app.css'
+import '../sass/app.sass'
+
+globalThis.router = router
+globalThis.route  = route
 
 createInertiaApp({
     resolve: name => {
@@ -23,7 +26,10 @@ createInertiaApp({
             eager: true,
         });
 
-        return pages[`../views/pages/${name}.vue`];
+        const page = pages[`../views/pages/${name}.vue`];
+        page.default.layout ??= MainLayout;
+
+        return page;
     },
 
     setup({ el, App, props, plugin }) {
