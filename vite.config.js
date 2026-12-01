@@ -1,39 +1,51 @@
 // DEFAULT
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import laravel from 'laravel-vite-plugin';
-import { bunny } from 'laravel-vite-plugin/fonts';
 import vue from '@vitejs/plugin-vue';
 import path from 'node:path';
 
 // LIBS
 import tailwindcss from '@tailwindcss/vite';
 
-
+const env = loadEnv("all", process.cwd());
 
 export default defineConfig({
+    resolve: {
+        alias: {
+            '@':            path.resolve('resources'),
+            '@js':          path.resolve('resources/js'),
+            '@views':       path.resolve('resources/views'),
+            '@layouts':     path.resolve('resources/views/layouts'),
+            '@includes':    path.resolve('resources/views/includes'),
+            '@components':  path.resolve('resources/views/components'),
+        },
+    },
+
     plugins: [
         laravel({
             input: [
                 'resources/js/app.js'
             ],
             refresh: true,
-            fonts: [
-                bunny('Instrument Sans', {
-                    weights: [400, 500, 600],
-                }),
-            ],
         }),
-        tailwindcss(),
         vue(),
+        tailwindcss(),
     ],
     css: {
         preprocessorOptions: {
             sass: {
-                additionalData: `@use "${path.resolve('resources/sass/abstracts/variables')}" as *\n`,
+                additionalData: `@use "${path.resolve('resources/sass/abstracts')}" as *\n`,
             },
         },
     },
     server: {
+        host: true,
+        port: env.VITE_ASSET_PORT,
+        strictPort: true,
+        hmr: {
+            host: env.VITE_ASSET_HOST,
+            port: env.VITE_ASSET_PORT,
+        },
         watch: {
             ignored: ['**/storage/framework/views/**'],
         },

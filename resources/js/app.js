@@ -1,7 +1,14 @@
-// LIBS
+// DEFAULT
 import { createApp, h } from 'vue';
 import { createInertiaApp, router } from '@inertiajs/vue3';
 import { ZiggyVue, route } from 'ziggy-js';
+
+// LIBS
+
+// DERECTIVES | HELPERS | RESET
+import * as directives from './directives';
+import './helpers';
+import './reset';
 
 // STYLE
 import '../css/app.css';
@@ -26,6 +33,7 @@ createInertiaApp({
 
         app.use(plugin)
         app.use(ZiggyVue)
+        app.directive("outsideClick", directives.outsideClick)
         app.mount(el);
     },
 });

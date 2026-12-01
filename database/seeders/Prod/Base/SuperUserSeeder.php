@@ -20,7 +20,7 @@ class SuperUserSeeder extends Seeder
             'last_name' => null,
             'middle_name' => null,
             'full_name' => 'root',
-            'email' => 'root',
+            'email' => 'root@root.root',
             'password_expired' => false,
         ], [
             'password' => Hash::make('root'),

@@ -2,8 +2,10 @@
 
 namespace App\Http\Middleware;
 
+use App\Http\Resources\CurrentUserResource;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
+use Illuminate\Support\Facades\Auth;
 
 class HandleInertiaRequests extends Middleware
 {
@@ -35,9 +37,12 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
-        return [
-            ...parent::share($request),
-            //
-        ];
+        $shared = parent::share($request);
+
+        // User
+        if (Auth::user() !== null)
+            $shared['current_user'] = CurrentUserResource::make(Auth::user());
+
+        return $shared;
     }
 }

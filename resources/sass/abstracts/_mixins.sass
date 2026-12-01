@@ -1,0 +1,89 @@
+@use 'variables' as *
+
+@mixin scroll()
+    /*IE*/
+    @media screen and (-ms-high-contrast: active), (-ms-high-contrast: none)
+        scrollbar-face-color: red
+        scrollbar-track-color: red
+        scrollbar-3dlight-color: red
+        scrollbar-darkshadow-color: var(--color-orange-500)
+        scrollbar-arrow-color: var(--color-green-500)
+        -ms-overflow-style: -ms-autohiding-scrollbar
+        scrollbar-width: thin
+    /* for chrome */
+    @media screen and (-webkit-min-device-pixel-ratio: 0)
+        &::-webkit-scrollbar
+            width: 6px
+            height: 5px
+        &::-webkit-scrollbar-track
+            background-color: var(--scrollbar-background)
+            border-radius: 0
+        &::-webkit-scrollbar-thumb
+            background: var(--scrollbar-thumb)
+            border-radius: 0
+        &::-webkit-scrollbar-thumb:hover
+            background-color: var(--scrollbar-thumb-hover)
+    /* for firefox */
+    @-moz-document url-prefix()
+        scrollbar-width: auto
+        scroll-behavior: smooth
+
+@mixin hidden-scroll()
+    /*IE*/
+    @media screen and (-ms-high-contrast: active), (-ms-high-contrast: none)
+        scrollbar-width: 0px
+    /* for chrome */
+    @media screen and (-webkit-min-device-pixel-ratio: 0)
+        &::-webkit-scrollbar
+            width: 0px
+    /* for firefox */
+    @-moz-document url-prefix()
+        scrollbar-width: 0px
+        scroll-behavior: smooth
+
+@mixin input()
+    display: flex
+    align-items: center
+
+    width: 100%
+    height: $input-height
+
+    padding: $padding
+
+    border: var(--border)
+    border-radius: $border-radius
+
+    font-size: $input-font-size
+    color: var(--text)
+
+    overflow: hidden
+    text-overflow: ellipsis
+    white-space: nowrap
+
+    span
+        text-overflow: ellipsis
+        overflow: hidden
+
+    &:focus
+        outline: none
+
+// приватный миксин, импортируется и вставляется в app.sass
+@mixin popup()
+    .popup-enter-active,
+    .popup-leave-active
+        transition: opacity .2s ease, transform .2s ease
+
+    .popup-enter-from,
+    .popup-leave-to
+        opacity: 0
+        transform: scale(.95)
+
+    .popup-enter-to,
+    .popup-leave-from
+        opacity: 1
+        transform: scale(1)
+
+@mixin create-theme($theme)
+    @each $key, $value in $theme
+        --#{$key}: #{$value}
+

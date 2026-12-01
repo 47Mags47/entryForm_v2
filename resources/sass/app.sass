@@ -1,3 +1,15 @@
 @use "abstracts"
 @use "base"
 @use "themes"
+
+:root[data-theme="light"]
+    @include abstracts.create-theme(themes.$theme-light)
+
+:root[data-theme="dark"]
+    @include abstracts.create-theme(themes.$theme-dark)
+
+::view-transition-old(root)
+    animation: none
+
+::view-transition-new(root)
+    animation: none
