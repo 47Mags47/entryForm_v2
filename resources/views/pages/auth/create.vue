@@ -1,11 +1,10 @@
 <script>
 import { ResourceForm } from "@components";
-import { Link, usePage } from "@inertiajs/vue3";
+import { usePage } from "@inertiajs/vue3";
 
 export default {
     components: {
         ResourceForm,
-        Link,
     },
 
     data() {
@@ -90,9 +89,5 @@ export default {
                 autocomplete: true,
             },
         ]"
-    >
-        <template #footer>
-            <Link :href="route('auth.user.create')"> Зарегистрироваться </Link>
-        </template>
-    </ResourceForm>
+    />
 </template>

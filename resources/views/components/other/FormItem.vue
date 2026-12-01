@@ -48,6 +48,7 @@ export default {
     label
         padding-left: 7px
         font-weight: bold
+        width: fit-content
 
     &[data-orientation="vertical"]
         display: flex
@@ -73,6 +74,5 @@ export default {
         justify-content: flex-end
         align-items: center
         flex-direction: row-reverse
-        label
-            width: 100%
+
 </style>

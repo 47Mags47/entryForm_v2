@@ -69,6 +69,7 @@ export default {
                 :name="input.name"
                 :label="input.label"
                 :for="input.type === 'checkbox' ? ( input.id ?? input.name ) : null"
+                :class="{ '[&_label]:cursor-pointer': input.type === 'checkbox' }"
                 :orientation="getFormItemOrientation(input)"
             >
                 <Input                :type="input.type"        v-bind="prepareProps(input)" />
