@@ -8,7 +8,9 @@ export default {
         // OTHER
     },
 
-    data() { return {} },
+    data() {
+        return {}
+    },
     methods: {
         // DEFAULT
         // IS
@@ -37,3 +39,6 @@ export default {
 
 <template>
 </template>
+
+<style lang="sass">
+</style>
