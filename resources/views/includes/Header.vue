@@ -94,6 +94,8 @@ export default {
 
     background: var(--background-menu)
 
+    z-index: 10000
+
     .auth-header-logout
         margin-top: auto
 

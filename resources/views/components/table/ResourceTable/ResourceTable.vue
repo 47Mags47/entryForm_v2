@@ -8,6 +8,7 @@ import ResourceTableToolbarRight from './components/ResourceTableToolbarRight.vu
 import ResourceTableFilters from './components/ResourceTableFilters.vue';
 import ResourceTableBody from './components/ResourceTableBody.vue';
 import ResourceTableHead from './components/ResourceTableHead.vue';
+import LoadingOverlay from '../../other/LoadingOverlay.vue';
 
 export default {
     inheritAttrs: false,
@@ -18,6 +19,7 @@ export default {
         ResourceTableFilters,
         ResourceTableBody,
         ResourceTableHead,
+        LoadingOverlay,
 
         TablePaginator:                    defineAsyncComponent(() => import("../components/paginator/TablePaginator.vue")),
     },
@@ -328,6 +330,7 @@ export default {
         </template>
 
         <template #tbody>
+            <LoadingOverlay :request-id="id"/>
             <ResourceTableBody
                 :id
                 :data="table.data"

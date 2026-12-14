@@ -10,7 +10,8 @@ import './helpers';
 import './reset';
 
 // VUE
-import { MainLayout } from '@layouts'
+import { MainLayout }     from '@layouts'
+import { LoadingOverlay } from '@components'
 
 // CSS
 import '../css/app.css'
@@ -35,7 +36,10 @@ createInertiaApp({
 
     setup({ el, App, props, plugin }) {
         const app = createApp({
-            render: () => h(App, props),
+            render: () => [
+                h(App, props),
+                h(LoadingOverlay)
+            ]
         })
 
         app.use(plugin)
