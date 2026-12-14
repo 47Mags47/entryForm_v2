@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Web\Base;
+namespace App\Http\Controllers\Base;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Base\UserUpdateRequest;

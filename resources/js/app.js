@@ -41,6 +41,7 @@ createInertiaApp({
         app.use(plugin)
         app.use(ZiggyVue)
         app.use(pinia)
+        app.directive('tooltip',      directives.tooltip)
         app.directive("outsideClick", directives.outsideClick)
         app.mount(el);
     },

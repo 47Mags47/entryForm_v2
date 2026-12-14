@@ -26,16 +26,6 @@ export default {
         },
     },
 
-    data() {
-        return {}
-    },
-
-    methods: {
-        logoutClickHandler(e) {
-            router.post(route('auth.user.logout'))
-        },
-    },
-
     computed: {
         buttons() {
             return [
@@ -44,25 +34,28 @@ export default {
                     icon: 'user',
                     label: 'Личный кабинет',
                     visible: this.hasDashboard,
+                    handler: () => router.get(route('dashboard.index'))
                 },
                 {
                     type: 'main',
                     icon: 'building2',
                     label: 'Организации',
                     visible: this.hasDivisions,
+                    handler: () => router.get(route('administrate.divisions.index'))
                 },
                 {
                     type: 'main',
                     icon: 'building',
                     label: 'Города',
                     visible: this.hasCities,
+                    handler: () => router.get(route('administrate.cities.index'))
                 },
                 {
                     type: 'red',
                     icon: 'logout',
                     label: 'Выйти',
                     visible: this.hasLogout,
-                    handler: this.logoutClickHandler,
+                    handler: () => router.post(route('auth.user.logout'))
                 },
             ].filter(button => button.visible);
         },
@@ -78,7 +71,7 @@ export default {
             :type="button.type"
             class="auth-header-item"
             :class="{ 'auth-header-logout': button.icon === 'logout' }"
-            @click="button.handler && button.handler()"
+            @click="button.handler"
         >
             <Ico :type="button.icon" />
             <div class="auth-header-item-tooltip">

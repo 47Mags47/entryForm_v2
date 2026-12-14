@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Web\Auth;
+namespace App\Http\Controllers\Auth;
 
 use App\Models\Administrate\Division;
 use App\Models\Auth\Role;
@@ -15,25 +15,6 @@ use Illuminate\Http\Request;
 
 class UserController extends Controller
 {
-    public function login(UserLoginRequest $request): RedirectResponse
-    {
-        if (Auth::attempt($request->only(['email', 'password']), $request->has('remember'))) {
-            $request->session()->regenerate();
-
-            if (user()->divisions->count() === 1) {
-                $request->session()->put('current_division_id', user()->divisions()->first()->id);
-
-                return redirect()->intended('dashboard');
-            }
-
-            else if (user()->divisions->count() > 1)
-                return redirect()->route('auth.select-division.index');
-        }
-
-        return back()->withErrors([
-            'email' => 'Неверный логин или пароль.',
-        ]);
-    }
     public function create()
     {
         return Inertia::render('auth/create', [
@@ -56,7 +37,25 @@ class UserController extends Controller
 
         return redirect()->intended('dashboard');
     }
+    public function login(UserLoginRequest $request): RedirectResponse
+    {
+        if (Auth::attempt($request->only(['email', 'password']), $request->has('remember'))) {
+            $request->session()->regenerate();
 
+            if (user()->divisions->count() === 1) {
+                $request->session()->put('current_division_id', user()->divisions()->first()->id);
+
+                return redirect()->intended('dashboard.index');
+            }
+
+            else if (user()->divisions->count() > 1)
+                return redirect()->route('auth.select-division.index');
+        }
+
+        return back()->withErrors([
+            'email' => 'Неверный логин или пароль.',
+        ]);
+    }
     public function logout(Request $request): RedirectResponse
     {
         Auth::logout();

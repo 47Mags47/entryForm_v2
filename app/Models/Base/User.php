@@ -4,6 +4,7 @@ namespace App\Models\Base;
 
 use App\Classes\BaseModel;
 use App\Models\Administrate\Division;
+use App\Models\Auth\Role;
 use Illuminate\Auth\Authenticatable;
 use Illuminate\Auth\MustVerifyEmail;
 use Illuminate\Auth\Passwords\CanResetPassword;
@@ -69,6 +70,21 @@ class User extends BaseModel implements AuthenticatableContract, AuthorizableCon
 
     ### Методы
     ##################################################
+    public function hasRole(Role|string $role, ?Division $division = null)
+    {
+        $roleId = $role instanceof Role
+            ? $role->id
+            : Role::where('code', $role)->value('id');
+
+        // Если такой роли не существует
+        if ($roleId === null)
+            return false;
+
+        return $this->divisions()
+            ->wherePivot('role_id', $roleId)
+            ->when($division, fn($query) => $query->whereKey($division->id))
+            ->exists();
+    }
 
     ### Связи
     ##################################################

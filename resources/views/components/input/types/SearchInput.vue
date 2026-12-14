@@ -4,7 +4,6 @@ import BaseInput from "../Baseinput.vue";
 export default {
     components: {
         BaseInput,
-        Pashalka,
     },
 
     props: {

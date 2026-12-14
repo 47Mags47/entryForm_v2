@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Web\Auth;
+namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\SelectDivisionStoreRequest;
@@ -24,6 +24,6 @@ class SelectDivisionController extends Controller
 
         $request->session()->put('current_division_id', $request->validated()['division_id']);
 
-        return redirect()->route('dashboard');
+        return redirect()->route('dashboard.index');
     }
 }
