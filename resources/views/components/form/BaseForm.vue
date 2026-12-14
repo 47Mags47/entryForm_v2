@@ -79,6 +79,7 @@ export default {
             padding-bottom: 20px
             text-align: center
             font-weight: bold
+            font-size: 20px
         .slot-form-footer-container
             margin-top: 10px
 </style>

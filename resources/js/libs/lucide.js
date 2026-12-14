@@ -38,8 +38,6 @@ export {
 
     LoaderCircle                as spinner,
 
-    Building2                   as 'building-user',
-
     EyeClosed                   as 'eye-closed',
     Eye                         as 'eye',
 

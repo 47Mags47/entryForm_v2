@@ -42,7 +42,7 @@ export default {
                 {
                     type: 'main',
                     icon: 'user',
-                    label: 'Главная',
+                    label: 'Личный кабинет',
                     visible: this.hasDashboard,
                 },
                 {
@@ -107,16 +107,17 @@ export default {
     .auth-header-item-tooltip
         position: absolute
         background: var(--button-background)
-        left: calc(100% + 1rem)
+        left: calc(100% + 0.4rem)
         border-radius: $border-radius
         padding: 0.2rem 0.6rem
         color: var(--button-text)
         opacity: 0
         pointer-events: none
+        white-space: nowrap
 
     .auth-header-item
         &:hover
             .auth-header-item-tooltip
                 opacity: 1
-                transform: translateX(0.5rem)
+                transform: translateX(0.4rem)
 </style>
