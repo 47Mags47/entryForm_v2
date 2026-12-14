@@ -11,6 +11,7 @@ export default {
         },
         text: {
             type: String,
+            default: null
         },
         active: {
             type: Boolean,
@@ -58,7 +59,7 @@ export default {
         :disabled @click="onClick"
     >
         <slot name="default"/>
-        <span> {{ text }} </span>
+        <span v-if="text"> {{ text }} </span>
     </button>
 </template>
 

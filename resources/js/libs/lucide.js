@@ -48,10 +48,11 @@ export {
 
     LogOut                      as 'logout',
 
+    Building                    as building,
     Building2                   as building2,
 
     Play                        as play,
-    Triangle               as 'triangle',
+    Triangle                    as 'triangle',
 
     CircleQuestionMark,
 } from '@lucide/vue';

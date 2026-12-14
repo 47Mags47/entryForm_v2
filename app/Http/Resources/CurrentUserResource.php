@@ -22,7 +22,8 @@ class CurrentUserResource extends JsonResource
             'full_name'         => $this->full_name,
             'email'             => $this->email,
             'is_email_verified' => $this->email_verified_at !== null,
-            'divisions'         => $this->divisions->toResourceCollection()
+            'divisions'         => $this->divisions->toResourceCollection(),
+            'current_division'  => $request->session()->get('current_division_id')
         ];
     }
 }
