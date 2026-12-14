@@ -54,5 +54,7 @@ export {
     Play                        as play,
     Triangle                    as 'triangle',
 
+    Lock                        as lock,
+
     CircleQuestionMark,
 } from '@lucide/vue';

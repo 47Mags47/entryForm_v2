@@ -17,7 +17,7 @@ export default {
         :action="route('auth.user.login')"
         :inputs="[
             {
-                type: 'string',
+                type: 'login',
                 name: 'email',
                 label: 'Почта',
                 autocomplete: true,

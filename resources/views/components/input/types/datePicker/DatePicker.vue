@@ -1,11 +1,11 @@
 <script>
-import Label from "../../../../Label.vue";
-import { DateTime } from "luxon";
-import FormItem from "../../../../FormItem.vue";
-import DateInputBetween from "./DateInputBetween.vue";
-import DateInput from "./DateInput.vue";
-import PopupWrapper from "../../../../Popup/PopupWrapper.vue";
-import DateInputPopup from "./DateInputPopup.vue";
+import { DateTime } from 'luxon';
+import BasePopup from '../../../popup/BasePopup.vue';
+import Label from '../../../other/Label.vue';
+import FormItem from '../../../other/FormItem.vue';
+import DateInputBetween from './DateInputBetween.vue';
+import DateInput from './DateInput.vue';
+import DateInputPopup from './DateInputPopup.vue';
 
 export default {
     components: {
@@ -13,7 +13,8 @@ export default {
         Label,
         FormItem,
         DateInputBetween,
-        PopupWrapper, DateInputPopup
+        PopupWrapper,
+        DateInputPopup
     },
     props: {
         isRange: {
@@ -72,6 +73,10 @@ export default {
             default: () => {},
         },
         onClose: {
+            type: Function,
+            default: () => {}
+        },
+        onClear: {
             type: Function,
             default: () => {}
         }
@@ -142,34 +147,40 @@ export default {
         },
         dayClickHandler(e, date) {
             if (this.isRange) {
-                if (this.isFirstClick) {
-                    this.selectedDateFrom = date
-                    this.selectedDateTo   = null
+                if (!this.selectedDateFrom || this.selectedDateTo) {
+                    this.selectedDateFrom = date;
+                    this.selectedDateTo = null;
+                } else {
+                    this.selectedDateTo = date;
                 }
-                else
-                    this.selectedDateTo   = date
 
-                const dateNotNull = this.selectedDateFrom?.isValid && this.selectedDateTo?.isValid
+                if (this.selectedDateFrom > this.selectedDateTo && this.selectedDateTo) {
+                    [this.selectedDateFrom, this.selectedDateTo] = [
+                        this.selectedDateTo,
+                        this.selectedDateFrom
+                    ];
+                }
 
-                if (dateNotNull && this.selectedDateFrom > this.selectedDateTo)
-                    [this.selectedDateFrom, this.selectedDateTo] = [this.selectedDateTo, this.selectedDateFrom]
+                this.changeDateFromHandler(e, this.selectedDateFrom);
+                this.changeDateToHandler(e, this.selectedDateTo);
 
-                this.changeDateFromHandler(e, this.selectedDateFrom)
-                this.changeDateToHandler(e, this.selectedDateTo)
-
-                this.isFirstClick = !this.isFirstClick
-
-                if (this.isFirstClick)
-                    this.popupCloseHandler()
-            }
-
-            else {
-                this.changeDateHandler(e, date)
-                this.popupCloseHandler()
+                if (this.selectedDateTo) {
+                    this.popupCloseHandler();
+                }
+            } else {
+                this.changeDateHandler(e, date);
+                this.popupCloseHandler();
             }
         },
         inputClickHandler(event) {
             this.onInputClick()
+        },
+        clearHandler(event) {
+            this.selectedDateFrom = null
+            this.selectedDateTo = null
+            this.selectedDate = null
+
+            this.onClear(event)
         },
 
         // MATH
@@ -198,7 +209,7 @@ export default {
         getValue(){
             let value = null
 
-            if (this.isRange)
+            if (this.isRange) {
                 value = this.selectedDateFrom !== null ? {
                     from: this.getFormatted(this.selectedDateFrom),
                     to: this.getFormatted(this.selectedDateTo)
@@ -206,6 +217,7 @@ export default {
                     from: this.getFormatted(this.value?.from),
                     to: this.getFormatted(this.value?.to)
                 }
+            }
 
             else if (!this.isRange)
                 value = this.selectedDate !== null ? this.getFormatted(this.selectedDate) : this.getFormatted(this.value)
@@ -220,7 +232,27 @@ export default {
                 this.localIsOpen = val ?? false
             },
             immediate: true
-        }
+        },
+
+        value: {
+            handler(val) {
+                if (this.isRange) {
+                    this.selectedDateFrom = val?.from
+                        ? DateTime.fromISO(val.from)
+                        : null;
+
+                    this.selectedDateTo = val?.to
+                        ? DateTime.fromISO(val.to)
+                        : null;
+                } else {
+                    this.selectedDate = val
+                        ? DateTime.fromISO(val)
+                        : null;
+                }
+            },
+            immediate: true,
+            deep: true,
+        },
     }
 }
 </script>
@@ -236,6 +268,7 @@ export default {
             :on-to-change="changeDateToHandler"
             :on-popup-click="popupButtonClickHandler"
             :on-input-click="inputClickHandler"
+            :on-clear="clearHandler"
             :startInterval="start"
             :endInterval="end"
         />
@@ -247,6 +280,7 @@ export default {
             :on-change="changeDateHandler"
             :on-popup-click="popupButtonClickHandler"
             :on-input-click="inputClickHandler"
+            :on-clear="clearHandler"
             :startInterval="start"
             :endInterval="end"
         />
@@ -266,8 +300,8 @@ export default {
                     const inputPopupRect = dateInputWrapperRef.getBoundingClientRect()
 
                     return {
-                        left: inputPopupRect.left + 'px',
-                        top: inputPopupRect.bottom + 'px'
+                        left: `${inputPopupRect.left}px`,
+                        top: `${inputPopupRect.bottom}px`
                     }
                 }"
             >

@@ -1,8 +1,8 @@
 <script>
 import Button from '../../button/Button.vue';
-import Ico from '../../../Ico.vue';
-import UploadFile from '../../../UploadFile.vue';
-import DragAndDropFull from '../../../DragAndDropFull.vue';
+import Ico from '../../other/Ico.vue';
+import UploadFile from '../../other/UploadFile.vue';
+import DragAndDropFull from '../../other/DragAndDropFull.vue';
 
 export default {
     components: {

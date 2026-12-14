@@ -14,6 +14,7 @@ export default defineConfig({
         alias: {
             '@':            path.resolve('resources'),
             '@js':          path.resolve('resources/js'),
+            '@storage':     path.resolve('resources/js/storage'),
             '@views':       path.resolve('resources/views'),
             '@layouts':     path.resolve('resources/views/layouts'),
             '@includes':    path.resolve('resources/views/includes'),
@@ -47,7 +48,12 @@ export default defineConfig({
             port: env.VITE_ASSET_PORT,
         },
         watch: {
-            ignored: ['**/storage/framework/views/**'],
+            ignored: [
+                '**/vendor/**',
+                '**/node_modules/**',
+                './storage/**',
+                '**/tests/**',
+            ],
         },
     },
 });

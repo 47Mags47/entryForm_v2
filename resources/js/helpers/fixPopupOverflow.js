@@ -45,4 +45,4 @@ export function fixPopupOverflow(el) {
     }
 }
 
-window.fixPopupOverflow = fixPopupOverflow;
+globalThis.fixPopupOverflow = fixPopupOverflow;
