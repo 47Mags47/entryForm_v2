@@ -1,6 +1,6 @@
 <script>
 import Baseinput from "../Baseinput.vue";
-import Ico from "../../other/Ico.vue";
+import Ico from "../../../Ico.vue";
 
 export default {
     inheritAttrs: false,
@@ -54,6 +54,8 @@ export default {
 
 <template>
     <div class="password-input">
+        <Ico type="lock" />
+
         <Baseinput
             v-bind="$attrs"
             :type="isPasswordVisible ? 'text' : 'password'"
@@ -74,9 +76,20 @@ export default {
 <style lang="sass" scoped>
 .password-input
     @include input()
+
+    display: flex
+    gap: 5px
+    align-items: center
+    justify-content: space-between
+
+    .ico-container
+        flex-shrink: 0
+        width: 16px
+
     input
         padding: 0
         border: 0
+
     button
         cursor: pointer
         height: 100%
@@ -84,4 +97,6 @@ export default {
 
         :deep(.ico-container)
             flex-shrink: 0
+            width: fit-content
+            height: 100%
 </style>

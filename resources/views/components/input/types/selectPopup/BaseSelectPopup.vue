@@ -50,6 +50,10 @@ export default {
             type: Function,
             default: () => {}
         },
+        onClear: {
+            type: Function,
+            default: () => {}
+        },
 
         // OTHER
         isFilter: {
@@ -57,6 +61,10 @@ export default {
             default: false
         },
         isOpen: {
+            type: Boolean,
+            default: false
+        },
+        hasClear: {
             type: Boolean,
             default: false
         },
@@ -84,7 +92,11 @@ export default {
             this.localIsOpen = false
 
             this.onClose(e)
-        }
+        },
+
+        clearHandler(event) {
+            this.onClear(event)
+        },
     },
 
     watch: {
@@ -95,6 +107,15 @@ export default {
             immediate: true
         }
     },
+
+    computed: {
+        isClearVisible() {
+            if(Array.isArray(this.value))
+                return this.value.length !== 0 && this.hasClear
+            else
+                return this.value && this.hasClear
+        }
+    }
 }
 </script>
 
@@ -109,7 +130,10 @@ export default {
                     :class="{ 'filter': isFilter }"
                     @click.stop="isFilter ? openClickHandler($event) : null"
                 >
-                    <span> {{ placeholder }} </span>
+                    <span> {{ placeholder }}</span>
+                    <button v-if="isClearVisible" @click.stop.prevent="clearHandler">
+                        <Ico class="x-ico" type="x" />
+                    </button>
                 </div>
 
                 <template v-if="Array.isArray(value)">
@@ -125,21 +149,19 @@ export default {
             </template>
         </div>
 
-        <Teleport to="body">
-            <Transition name="popup">
-                <PopupWrapper
-                    v-if="localIsOpen"
-                    size="70%"
-                    :on-close="closeClickHandler"
-                >
-                    <Popup
-                        v-bind="$attrs"
-                        :name
-                        :value
-                    />
-                </PopupWrapper>
-            </Transition>
-        </Teleport>
+        <Transition name="popup">
+            <PopupWrapper
+                v-if="localIsOpen"
+                size="70%"
+                :on-close="closeClickHandler"
+            >
+                <Popup
+                    v-bind="$attrs"
+                    :name
+                    :value
+                />
+            </PopupWrapper>
+        </Transition>
     </div>
 </template>
 
@@ -152,6 +174,21 @@ export default {
 
     .base-select-popup-input
         @include input()
+
+        justify-content: space-between
+
+        button
+            cursor: pointer
+            .x-ico
+                height: 100%
+                width: 20px
+                flex-shrink: 0
+                color: var(--color-red-400)
+                transition: color .5s ease
+
+            &:hover
+                .x-ico
+                    color: var(--color-red-300)
 
         &.filter
             cursor: pointer

@@ -1,4 +1,5 @@
 <script>
+import { http } from '@/helpers/http';
 import BlueButton from '../../../buttons/BlueButton.vue';
 import Ico from '../../../Ico.vue';
 import ProgressBar from '../../../ProgressBar.vue';
@@ -16,6 +17,11 @@ export default {
     props: {
         name: {
             type: String,
+            default: null
+        },
+        placeholder: {
+            type: String,
+            default: null
         }
     },
     data() {
@@ -40,7 +46,7 @@ export default {
         },
         async serverHandshake() {
             try {
-                const response = await axios.post(route('upload.startUpload'), {
+                const response = await http.post(route('upload.startUpload'), {
                     origin_name: this.file.name,
                     file_size: this.file.size
                 })
@@ -68,7 +74,7 @@ export default {
                 return
             }
 
-            axios.postForm(route('upload.writeChunk', { chunk: chunkId }), {
+            http.postForm(route('upload.writeChunk', { chunk: chunkId }), {
                 file: content
             })
                 .then(() => {
@@ -87,7 +93,7 @@ export default {
         <div class="flex gap-3">
             <input type="hidden" :name :value="serverConfig.id">
             <input type="file" class="upload-input" ref="uploadInput" @change="changeFileInputHandler">
-            <StringInput class="file-name-input" :value="file.name ?? ''" readonly />
+            <StringInput class="file-name-input" :value="file.name ?? placeholder" readonly />
             <BlueButton class="add-file-button" :onClick="addFileButtonClickHandler">
                 <Ico type="file" />
             </BlueButton>

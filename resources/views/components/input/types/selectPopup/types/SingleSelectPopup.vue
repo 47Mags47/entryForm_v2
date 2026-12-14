@@ -17,8 +17,8 @@ export default {
             default: 'id'
         },
         value: {
-            type: Number,
-            default: null
+            type: Object,
+            default: () => ({})
         },
         placeholder: {
             type: String,
@@ -27,6 +27,10 @@ export default {
 
         // HANDLERS
         onChange: {
+            type: Function,
+            default: () => {}
+        },
+        onClear: {
             type: Function,
             default: () => {}
         },
@@ -44,8 +48,13 @@ export default {
             this.localValue = Object.get(option, this.valueKey)
             this.localLabel = Object.get(option, this.labelKey)
 
-            this.onChange(e, option)
+            this.onChange(e, option, this.localValue)
         },
+        clearHandler(event) {
+            this.localValue = []
+
+            this.onClear(event)
+        }
     },
 
     watch: {
@@ -75,6 +84,7 @@ export default {
         :value="localValue"
         :placeholder="placeholderValue"
         :on-change="changeOptionHandler"
+        :on-clear="clearHandler"
     />
 </template>
 

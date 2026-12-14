@@ -11,6 +11,7 @@ export default {
 <template>
     <BaseInput
         v-bind="$attrs"
+        :value="$attrs.value ? $attrs.value : 1"
         type="checkbox"
     />
 </template>
@@ -22,7 +23,7 @@ export default {
     width: 20px
     height: 20px
     border: var(--border)
-    border-radius: $border-radius
+    border-radius: $input-border-radius
     cursor: pointer
     position: relative
     padding: 0

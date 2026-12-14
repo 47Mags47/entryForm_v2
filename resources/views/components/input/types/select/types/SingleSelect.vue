@@ -10,10 +10,6 @@ export default {
 
     props: {
         // INPUT
-        name: {
-            type: String,
-            default: "",
-        },
         value: {
             type: Number,
             default: null,
@@ -32,6 +28,10 @@ export default {
             type: Function,
             default: () => {},
         },
+        onClear: {
+            type: Function,
+            default: () => {},
+        },
     },
 
     data() {
@@ -42,10 +42,17 @@ export default {
     },
 
     methods: {
-        optionClickHandler(optionValue) {
-            console.log(1231313)
-            this.localValue = optionValue
+        changeHandler(event, option, value) {
+            this.localValue = value
+
+            this.onChange(event, option, value)
         },
+
+        clearHandler(event) {
+            this.localValue = null
+
+            this.onClear(event)
+        }
     },
 
     watch: {
@@ -65,21 +72,7 @@ export default {
         :value="localValue"
         :label-key
         :value-key
-        :on-option-click="optionClickHandler"
-    >
-        <template #option="{ option, selected, onKey, onOptionClick }">
-            <Input type="radio"
-                :value="localValue"
-                :checked="selected"
-                :name="`${name}`"
-                :on-change="(event) => onChange(event, option)"
-                @click="onOptionClick"
-                @keydown="onKey"
-            />
-            <span>{{ Object.get(option, labelKey) }}</span>
-        </template>
-    </BaseSelect>
+        :on-change="changeHandler"
+        :on-clear="clearHandler"
+    />
 </template>
-
-<style lang="sass" scoped>
-</style>

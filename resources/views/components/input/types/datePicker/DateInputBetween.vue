@@ -51,6 +51,10 @@ export default {
             type: Function,
             default: () => {}
         },
+        onClear: {
+            type: Function,
+            default: () => {}
+        },
 
         // OTHER
         isRange: {
@@ -60,6 +64,10 @@ export default {
         mode: {
             type: String,
             default: 'date'
+        },
+        hasClear: {
+            type: Boolean,
+            default: false,
         },
     },
     data() {
@@ -137,7 +145,7 @@ export default {
             <Baseinput
                 :type="mode"
                 class="custom-date-input"
-                :name="`${name}_from`"
+                :name="`${name}[from]`"
                 :value="localValueFrom"
                 :on-change="fromChangeHandler"
                 @blur="fromChangeHandler"
@@ -150,7 +158,7 @@ export default {
             <Baseinput
                 :type="mode"
                 class="custom-date-input"
-                :name="`${name}_to`"
+                :name="`${name}[to]`"
                 :value="localValueTo"
                 :on-change="toChangeHandler"
                 @blur="toChangeHandler"
@@ -159,8 +167,14 @@ export default {
             <div class="overlay absolute right-0 h-full w-[22px] bg-(--background-color)"></div>
         </div>
 
-        <div class="ico-wrapper w-[16px] mr-2! cursor-pointer shrink-0">
-            <Ico type="calendar" class="ico" @click.stop="onPopupClick" />
+        <div class="flex gap-2 items-center">
+            <button v-if="hasClear && ( localValueFrom || localValueTo )" @click.stop.prevent="onClear">
+                <Ico class="x-ico" type="x" />
+            </button>
+
+            <div class="ico-wrapper w-[16px] cursor-pointer shrink-0">
+                <Ico type="calendar" class="ico" @click.stop="onPopupClick" />
+            </div>
         </div>
     </div>
 </template>
@@ -174,26 +188,38 @@ export default {
     width: 100%
     padding: 4px 12px
 
+    button
+        cursor: pointer
+        .x-ico
+            height: 100%
+            width: 20px
+            flex-shrink: 0
+            color: var(--color-red-400)
+
+        &:hover
+            .x-ico
+                color: var(--color-red-300)
+
     .date-input-wrapper-from
-        flex: 1
         height: 100%
         position: relative
+        width: 8rem
 
         .custom-date-input
             display: block
             padding: 0
             border: 0
+            height: 100%
 
     .date-input-wrapper-to
         flex: 1
         height: 100%
         position: relative
-
-            width: 25px
-            height: 100%
+        min-width: 0
 
         .custom-date-input
             display: block
             padding: 0
             border: 0
+            height: 100%
 </style>

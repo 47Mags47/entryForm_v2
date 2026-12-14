@@ -1,9 +1,11 @@
 <script>
+import { http } from '@/helpers/http';
 import Ico from '../../../../Ico.vue';
 import ResourceTable from '../../../../tables/ResourceTable/ResourceTable.vue';
 import Input from '../../Input.vue';
 import RedButton from '../../../../buttons/RedButton.vue';
 import BlueButton from '../../../../buttons/BlueButton.vue';
+import LoadingOverlay from '../../../../LoadingOverlay.vue';
 
 export default {
     provide() {
@@ -16,7 +18,9 @@ export default {
         Input,
         ResourceTable,
         Ico,
-        RedButton, BlueButton,
+        RedButton,
+        BlueButton,
+        LoadingOverlay,
     },
 
     props: {
@@ -55,7 +59,7 @@ export default {
         },
         url: {
             type: String,
-            default: location.href
+            default: () => typeof location !== 'undefined' ? location.href : ''
         },
         urlParams: {
             type: Object,
@@ -109,13 +113,12 @@ export default {
     },
 
     methods: {
-        axiosQuery(params = {}) {
-            axios
+        httpQuery(params = {}) {
+            http
                 .get(this.url, {
-                    params: {
-                        ...this.urlParams,
-                        ...params
-                    }
+                    ...this.urlParams,
+                    ...params,
+                    requestId: this.name
                 })
                 .then(function(response){
                     this.data = response.data.data
@@ -125,12 +128,12 @@ export default {
         },
 
         searchInputHandler(e) {
-            const page = e.target?.value
-
-            this.axiosQuery({ page: page })
+            this.httpQuery({
+                search: e.target.value
+            })
         },
         paginateClickHandler(page) {
-            this.axiosQuery({ page: page })
+            this.httpQuery()
         },
         rowClickHandler(e, row) {
             // Если клик по инпуту
@@ -144,13 +147,14 @@ export default {
     },
 
     created() {
-        this.axiosQuery()
+        this.httpQuery()
     }
 }
 </script>
 
 <template>
     <div class="select-popup-content size-full overflow-y-auto">
+        <LoadingOverlay :request-id="name" :is-full-size="false"/>
         <ResourceTable
             v-bind="$attrs"
             :id="`popup-table-${name}`"
@@ -177,7 +181,6 @@ export default {
     flex-direction: column
     gap: 5px
 
-    padding: 6px 15px
     background-color: var(--background-color)
 
     @include scroll()
