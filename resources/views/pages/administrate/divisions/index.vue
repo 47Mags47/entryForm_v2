@@ -53,6 +53,8 @@ export default {
                 type: 'multiSelectPopupFilter',
                 url: route('administrate.cities.index'),
                 caption: 'Города',
+                name: 'city.id',
+                filterName: 'city',
                 columns: [
                     {
                         title: 'ID',

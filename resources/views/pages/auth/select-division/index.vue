@@ -92,6 +92,7 @@ export default {
         cursor: pointer
 
         background-color: var(--item-background)
+        transition: background-color .5s ease
 
         &:hover
             background-color: var(--item-background-hover)
@@ -121,6 +122,7 @@ export default {
             margin-left: auto
             opacity: 0
             height: 100%
+            transition: opacity .5s ease
             .ico-container
                 width: 30px
                 flex-shrink: 0
