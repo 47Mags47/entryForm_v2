@@ -179,6 +179,7 @@ export default {
 
         button
             cursor: pointer
+            padding: 0
             .x-ico
                 height: 100%
                 width: 20px
@@ -194,7 +195,7 @@ export default {
             cursor: pointer
             transition: background-color .5s ease, color .5s ease
             &:hover
-                background-color: var(--menu-background-color)
+                background-color: var(--menu-background)
                 color: white
 
     :deep(.blue-button)

@@ -39,7 +39,7 @@ export default {
             </div>
         </div>
 
-        <div class="table-content">
+        <div class="table-content relative">
             <table>
                 <colgroup v-if="'colgroup' in $slots">
                     <slot name="colgroup" />

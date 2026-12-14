@@ -17,6 +17,11 @@ export default {
             type: Boolean,
             default: true
         },
+
+        onFinish: {
+            type: Function,
+            default: () => {},
+        },
     },
 
     data() {
@@ -54,6 +59,8 @@ export default {
             clearInterval(this.timerInterval);
             this.timerInterval = null;
             this.isLoading = false;
+
+            this.onFinish(this.isLoading, this.timer);
         },
 
         updateLoading() {

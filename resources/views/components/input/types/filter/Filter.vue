@@ -22,9 +22,9 @@ export default {
 </script>
 
 <template>
-    <CheckboxFilter           v-if="type === 'checkbox'"           v-bind="$attrs" />
-    <MultiSelectFilter        v-if="type === 'multiSelect'"        v-bind="$attrs" />
-    <MultiSelectPopupFilter   v-if="type === 'multiSelectPopup'"   v-bind="$attrs" />
-    <DateFilter               v-if="type === 'date'"               v-bind="$attrs" />
-    <DateFilter               v-if="type === 'month'"              v-bind="$attrs"  mode="month"/>
+    <CheckboxFilter           v-if="type === 'checkbox'"           hasClear v-bind="$attrs" />
+    <MultiSelectFilter        v-if="type === 'multiSelect'"        hasClear v-bind="$attrs" />
+    <MultiSelectPopupFilter   v-if="type === 'multiSelectPopup'"   hasClear v-bind="$attrs" />
+    <DateFilter               v-if="type === 'date'"               hasClear v-bind="$attrs" />
+    <DateFilter               v-if="type === 'month'"              hasClear v-bind="$attrs"  mode="month"/>
 </template>

@@ -38,7 +38,7 @@ export default {
 <template>
     <div
         ref="popupHeader"
-        class="popup-header w-full h-[40px] cursor-grab bg-(--background-menu) flex gap-3 items-center justify-end"
+        class="popup-header w-full h-[40px] cursor-grab bg-(--popup-header-background) flex gap-3 items-center justify-end"
         :class="{ 'cursor-grabbing': isDragging }"
     >
         <Button

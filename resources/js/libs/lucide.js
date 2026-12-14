@@ -59,6 +59,8 @@ export {
 
     CornerUpRight               as 'corner-up-right',
 
+    X                           as x,
+
     Lock                        as lock,
 
     CircleQuestionMark,

@@ -75,7 +75,7 @@ export default {
     computed: {
         popupClass() {
             let classes = [
-                this.isDragging ? 'border-2 border-(--popup-border-dragging-color)' : '',
+                this.isDragging ? 'border-2 border-(--popup-border-color)' : '',
                 this.isFullScreen ? 'size-full! left-0! top-0! rounded-none!' : ''
             ]
 
@@ -315,7 +315,7 @@ export default {
         <div class="popup-wrapper fixed z-10000 inset-0 flex flex-col pointer-events-none" :class="isDragging ? 'select-none' : 'select-auto'">
             <div
                 ref="popup"
-                class="popup fixed rounded-xl shadow-xl bg-(--popup-background-color) flex flex-col overflow-hidden border border-(--header-background-color) pointer-events-auto"
+                class="popup fixed rounded-xl shadow-xl flex flex-col overflow-hidden border border-(--menu-background) pointer-events-auto"
                 :class="popupClass"
                 :style="popupStyle"
                 v-outsideClick="onClose"
