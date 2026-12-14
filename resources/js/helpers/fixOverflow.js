@@ -45,4 +45,4 @@ export function fixOverflow(el) {
     }
 }
 
-window.fixOverflow = fixOverflow;
+globalThis.fixOverflow = fixOverflow;

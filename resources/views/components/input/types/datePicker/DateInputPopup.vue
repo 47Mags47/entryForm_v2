@@ -1,8 +1,8 @@
 <script>
 import { DateTime } from "luxon";
 import Select from '../select/Select.vue';
-import Ico from "../../../../Ico.vue";
-import BlueButton from "../../../../buttons/BlueButton.vue";
+import Ico from "../../../other/Ico.vue";
+import Button from "../../../button/Button.vue";
 import MonthSelect from "../select/types/MonthSelect.vue";
 import YearSelect from "../select/types/YearSelect.vue";
 import DayPicker from "./types/DayPicker.vue";
@@ -11,7 +11,7 @@ import MonthPicker from "./types/MonthPicker.vue";
 export default {
     components: {
         Select,
-        BlueButton,
+        Button,
         Ico,
         MonthSelect,
         YearSelect,
@@ -133,9 +133,9 @@ export default {
 <template>
     <div class="date-input-popup-container">
         <div class="header-container">
-            <BlueButton :onClick="clickPrevGridHandler" :disabled="!checkMonthAvaible(currentDate.minus({'month': 1}))">
+            <Button type="main" :onClick="clickPrevGridHandler" :disabled="!checkMonthAvaible(currentDate.minus({'month': 1}))">
                 <Ico type="chevron-left"/>
-            </BlueButton>
+            </Button>
             <div class="current-date-container">
                 <MonthSelect
                     v-if="mode !== 'month'"
@@ -152,9 +152,9 @@ export default {
                     :on-change="setYearHandler"
                 />
             </div>
-            <BlueButton :onClick="clickNextGridHandler" :disabled="!checkMonthAvaible(currentDate.plus({'month': 1}))">
+            <Button type="main" :onClick="clickNextGridHandler" :disabled="!checkMonthAvaible(currentDate.plus({'month': 1}))">
                 <Ico type="chevron-right"/>
-            </BlueButton>
+            </Button>
         </div>
         <div class="content-container">
             <table>

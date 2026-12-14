@@ -1,6 +1,6 @@
 <script>
 import { DateTime } from "luxon";
-import Ico from "../../../../Ico.vue";
+import Ico from "../../../other/Ico.vue";
 import DateInputPopup from './DateInputPopup.vue'
 import Baseinput from "../../Baseinput.vue";
 

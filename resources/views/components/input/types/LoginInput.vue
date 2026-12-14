@@ -1,10 +1,10 @@
 <script>
-import Baseinput from '../Baseinput.vue';
-import Ico from '../../../Ico.vue';
+import StringInput from './StringInput.vue';
+import Ico from '../../other/Ico.vue';
 
 export default {
     components: {
-        Baseinput,
+        StringInput,
         Ico
     }
 }
@@ -13,10 +13,7 @@ export default {
 <template>
     <div class="login-input">
         <Ico type="user" />
-        <Baseinput
-            v-bind="$attrs"
-            type="text"
-        />
+        <StringInput v-bind="$attrs" />
     </div>
 </template>
 

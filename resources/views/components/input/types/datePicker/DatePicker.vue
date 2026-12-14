@@ -1,11 +1,11 @@
 <script>
-import Label from "../../../../Label.vue";
-import { DateTime } from "luxon";
-import FormItem from "../../../../FormItem.vue";
-import DateInputBetween from "./DateInputBetween.vue";
-import DateInput from "./DateInput.vue";
-import PopupWrapper from "../../../../Popup/PopupWrapper.vue";
-import DateInputPopup from "./DateInputPopup.vue";
+import { DateTime } from 'luxon';
+import BasePopup from '../../../popup/BasePopup.vue';
+import Label from '../../../other/Label.vue';
+import FormItem from '../../../other/FormItem.vue';
+import DateInputBetween from './DateInputBetween.vue';
+import DateInput from './DateInput.vue';
+import DateInputPopup from './DateInputPopup.vue';
 
 export default {
     components: {

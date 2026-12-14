@@ -1,10 +1,10 @@
 <script>
-import DatePicker from '../../input/types/datePicker/DatePicker.vue';
-import Ico from '../../../Ico.vue';
+import Input from '../../../Input.vue';
+import Ico from '../../../../other/Ico.vue';
 
 export default {
     components: {
-        DatePicker,
+        Input,
         Ico
     },
 
@@ -43,7 +43,8 @@ export default {
 </script>
 
 <template>
-    <DatePicker
+    <Input
+        type="date"
         :is-open="localIsOpen"
         :on-close="closeClickHandler"
         :on-input-click="inputClickHandler"

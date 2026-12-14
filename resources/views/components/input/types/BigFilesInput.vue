@@ -1,15 +1,13 @@
 <script>
-import BlueButton from '../../../buttons/BlueButton.vue';
-import RedButton from '../../../buttons/RedButton.vue';
-import Ico from '../../../Ico.vue';
-import UploadFile from '../../../UploadFile.vue';
-import DragAndDropFull from '../../../DragAndDropFull.vue';
+import Button from '../../button/Button.vue';
+import Ico from '../../other/Ico.vue';
+import UploadFile from '../../other/UploadFile.vue';
+import DragAndDropFull from '../../other/DragAndDropFull.vue';
 
 export default {
     components: {
         Ico,
-        BlueButton,
-        RedButton,
+        Button,
         UploadFile,
         DragAndDropFull
     },
@@ -75,15 +73,15 @@ export default {
         <DragAndDropFull :on-drop="dropFilesHandler" />
 
         <div class="add-file-container">
-            <RedButton class="list-action-button clear-file-list-button" :onClick="clearFileListButtonClickHandler">
+            <Button type="red" class="list-action-button clear-file-list-button" :onClick="clearFileListButtonClickHandler">
                 <span>Очистить</span>
                 <Ico type="trash" />
-            </RedButton>
+            </Button>
             <div class="empty-box"></div>
-            <BlueButton class="list-action-button add-file-button" :onClick="addFileButtonClickHandler">
+            <Button type="main" class="list-action-button add-file-button" :onClick="addFileButtonClickHandler">
                 <span>Добавить файлы</span>
                 <Ico type="paperclip" />
-            </BlueButton>
+            </Button>
         </div>
     </div>
 </template>

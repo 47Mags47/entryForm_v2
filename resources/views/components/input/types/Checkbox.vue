@@ -23,7 +23,7 @@ export default {
     width: 20px
     height: 20px
     border: var(--border)
-    border-radius: $input-border-radius
+    border-radius: $border-radius
     cursor: pointer
     position: relative
     padding: 0

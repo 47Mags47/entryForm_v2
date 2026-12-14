@@ -1,7 +1,7 @@
 <script>
-import Baseinput from "../../Baseinput.vue";
-import Ico from "../../../../Ico.vue";
-import Input from "../../Input.vue";
+import Baseinput from '../../Baseinput.vue';
+import Ico from '../../../other/Ico.vue';
+import Input from '../../Input.vue';
 
 export default {
     components: {
@@ -371,11 +371,11 @@ export default {
                 transform: rotate(450deg)
 
         &.open-up
-            border-radius: 0 0 $input-border-radius $input-border-radius
+            border-radius: 0 0 $border-radius $border-radius
             transition: color .5s ease, background-color .5s ease, border-radius 0s ease
 
         &.open-down
-            border-radius: $input-border-radius $input-border-radius 0 0
+            border-radius: $border-radius $border-radius 0 0
             transition: color .5s ease, background-color .5s ease, border-radius 0s ease
 
 
@@ -397,10 +397,10 @@ export default {
         border: var(--border)
 
         &.open-up
-            border-radius: $input-border-radius $input-border-radius 0 0
+            border-radius: $border-radius $border-radius 0 0
             bottom: 100%
         &.open-down
-            border-radius: 0 0 $input-border-radius $input-border-radius
+            border-radius: 0 0 $border-radius $border-radius
             top: 100%
 
         .search-input-container

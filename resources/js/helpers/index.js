@@ -1,2 +1,3 @@
-export { fixOverflow } from './fixOverflow'
-export { fixPopupOverflow } from './fixPopupOverflow'
+import './fixOverflow'
+import './fixPopupOverflow'
+import './http'

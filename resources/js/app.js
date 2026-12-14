@@ -2,10 +2,9 @@
 import { createApp, h } from 'vue'
 import { createInertiaApp, router } from '@inertiajs/vue3'
 import { ZiggyVue, route } from 'ziggy-js'
+import { createPinia } from 'pinia'
 
-// LIBS
-
-// DERECTIVES | HELPERS | RESET
+// JS
 import * as directives from './directives'
 import './helpers';
 import './reset';
@@ -13,12 +12,14 @@ import './reset';
 // VUE
 import { MainLayout } from '@layouts'
 
-// STYLES
+// CSS
 import '../css/app.css'
 import '../sass/app.sass'
 
 globalThis.router = router
 globalThis.route  = route
+
+const pinia = createPinia()
 
 createInertiaApp({
     resolve: name => {
@@ -39,6 +40,7 @@ createInertiaApp({
 
         app.use(plugin)
         app.use(ZiggyVue)
+        app.use(pinia)
         app.directive("outsideClick", directives.outsideClick)
         app.mount(el);
     },

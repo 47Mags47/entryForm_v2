@@ -1,11 +1,7 @@
 <script>
-import { http } from '@/helpers/http';
-import Ico from '../../../../Ico.vue';
-import ResourceTable from '../../../../tables/ResourceTable/ResourceTable.vue';
+import Ico from '../../../other/Ico.vue';
+import ResourceTable from '../../../table/ResourceTable/ResourceTable.vue';
 import Input from '../../Input.vue';
-import RedButton from '../../../../buttons/RedButton.vue';
-import BlueButton from '../../../../buttons/BlueButton.vue';
-import LoadingOverlay from '../../../../LoadingOverlay.vue';
 
 export default {
     provide() {
@@ -18,9 +14,6 @@ export default {
         Input,
         ResourceTable,
         Ico,
-        RedButton,
-        BlueButton,
-        LoadingOverlay,
     },
 
     props: {

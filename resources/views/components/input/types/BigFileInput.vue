@@ -1,15 +1,14 @@
 <script>
-import { http } from '@/helpers/http';
-import BlueButton from '../../../buttons/BlueButton.vue';
-import Ico from '../../../Ico.vue';
-import ProgressBar from '../../../ProgressBar.vue';
-import UploadFile from '../../../UploadFile.vue';
+import Button from '../../button/Button.vue';
+import Ico from '../../other/Ico.vue';
+import ProgressBar from '../../other/ProgressBar.vue';
+import UploadFile from '../../other/UploadFile.vue';
 import StringInput from './StringInput.vue'
 
 export default {
     components: {
         Ico,
-        BlueButton,
+        Button,
         UploadFile,
         StringInput,
         ProgressBar,

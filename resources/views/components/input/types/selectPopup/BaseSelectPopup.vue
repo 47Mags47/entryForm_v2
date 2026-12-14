@@ -1,16 +1,16 @@
 <script>
 import Baseinput from '../../Baseinput.vue';
+import BasePopup from '../../../popup/BasePopup.vue';
 import Popup from './Popup.vue';
-import PopupWrapper from '../../../../Popup/PopupWrapper.vue';
-import BlueButton from '../../../../buttons/BlueButton.vue';
-import Ico from '../../../../Ico.vue';
-import { Teleport } from 'vue';
+import Button from '../../../button/Button.vue';
+import Ico from '../../../other/Ico.vue';
 
 export default {
     components: {
         Baseinput,
-        BlueButton,
-        PopupWrapper, Popup,
+        BasePopup,
+        Button,
+        Popup,
         Ico,
     },
 

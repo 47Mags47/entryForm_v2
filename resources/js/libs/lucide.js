@@ -51,7 +51,9 @@ export {
     Building2                   as building2,
 
     Play                        as play,
-    Triangle               as 'triangle',
+    Triangle                    as 'triangle',
+
+    Lock                        as lock,
 
     CircleQuestionMark,
 } from '@lucide/vue';
