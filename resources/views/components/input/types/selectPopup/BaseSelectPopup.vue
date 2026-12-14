@@ -143,14 +143,14 @@ export default {
                     <input type="hidden" :name="`${name}`" :value />
                 </template>
 
-                <BlueButton v-if="!isFilter" @click.stop="openClickHandler" :disabled>
+                <Button v-if="!isFilter" type="main" @click.stop="openClickHandler" :disabled>
                     <Ico :type="icoButton" />
-                </BlueButton>
+                </Button>
             </template>
         </div>
 
         <Transition name="popup">
-            <PopupWrapper
+            <BasePopup
                 v-if="localIsOpen"
                 size="70%"
                 :on-close="closeClickHandler"
@@ -160,7 +160,7 @@ export default {
                     :name
                     :value
                 />
-            </PopupWrapper>
+            </BasePopup>
         </Transition>
     </div>
 </template>

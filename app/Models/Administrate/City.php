@@ -23,7 +23,6 @@ class City extends BaseModel
     public array $searchColumns = ['name'];
 
     public array $sortableColumns = ['name'];
-
     ### Методы
     ##################################################
     //

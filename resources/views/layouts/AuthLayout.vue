@@ -30,5 +30,6 @@ export default {
     display: flex
 
     .auth-layout-content
-        width: calc(100dvw - 100px)
+        flex: 1
+        padding: 20px 0 20px 30px
 </style>

@@ -2,6 +2,10 @@
 @use "base"
 @use "themes"
 
+// DEFAULT
+@include abstracts.popup()
+
+// THEME
 :root[data-theme="light"]
     @include abstracts.create-theme(themes.$theme-light)
 

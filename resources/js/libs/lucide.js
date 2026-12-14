@@ -52,6 +52,13 @@ export {
     Play                        as play,
     Triangle                    as 'triangle',
 
+    Funnel                      as 'funnel',
+
+    Maximize2                   as 'maximize',
+    Minimize2                   as 'minimize',
+
+    CornerUpRight               as 'corner-up-right',
+
     Lock                        as lock,
 
     CircleQuestionMark,

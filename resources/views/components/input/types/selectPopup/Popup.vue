@@ -147,7 +147,6 @@ export default {
 
 <template>
     <div class="select-popup-content size-full overflow-y-auto">
-        <LoadingOverlay :request-id="name" :is-full-size="false"/>
         <ResourceTable
             v-bind="$attrs"
             :id="`popup-table-${name}`"
@@ -174,7 +173,7 @@ export default {
     flex-direction: column
     gap: 5px
 
-    background-color: var(--background-color)
+    background-color: var(--background)
 
     @include scroll()
 </style>

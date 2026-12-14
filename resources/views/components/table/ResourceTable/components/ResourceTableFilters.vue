@@ -3,9 +3,11 @@ import { useResourceTableStore } from '@storage';
 import { DateTime } from 'luxon';
 import Input from '../../../input/Input.vue';
 import Ico from '../../../other/Ico.vue';
+import Button from '../../../button/Button.vue';
 
 export default {
     components: {
+        Button,
         Input,
         Ico,
     },
@@ -140,7 +142,7 @@ export default {
             class="table-filters-collapse"
             :class="{ 'opened': resourceTableStore.isFiltersOpen(id) }"
         >
-            <div ref="filtersRef" class="table-filters" :class="{ 'opened': resourceTableStore.isFiltersOpen(id) }">
+            <div class="table-filters" :class="{ 'opened': resourceTableStore.isFiltersOpen(id) }">
                 <div class="min-w-[calc(100%/5-12px)] max-w-[calc(100%/5-12px)] flex-1" v-for="filter in filters">
                     <Input
                         :type="filter.type"
@@ -153,20 +155,20 @@ export default {
             </div>
         </div>
         <div class="filter-btns">
-            <button type="button" @click="resetFiltersHandler" class="filter-btn"  :class="{ filterShow: resourceTableStore.isFiltersOpen(id) }">
+            <Button type="main" @click="resetFiltersHandler" class="filter-btn"  :class="{ filterShow: resourceTableStore.isFiltersOpen(id) }">
                 Сбросить
-            </button>
-            <button class="filter-btn" ref="filtersBtnApply" @click="applyFiltersHandler" :class="{ filterShow: resourceTableStore.isFiltersOpen(id) }">
+            </Button>
+            <Button type="main" class="filter-btn" ref="filtersBtnApply" @click="applyFiltersHandler" :class="{ filterShow: resourceTableStore.isFiltersOpen(id) }">
                 Применить
-            </button>
-            <button type="button" class="filter-showbtn"
+            </Button>
+            <Button type="main" class="filter-showbtn"
             :class="{ active: resourceTableStore.isFiltersOpen(id) }"
             @click="openFiltersHandler">
                 <span> фильтры </span>
                 <div class="filter-btn-item-icon">
                     <Ico type="chevron-down" />
                 </div>
-            </button>
+            </Button>
         </div>
     </div>
 </template>
@@ -187,7 +189,7 @@ export default {
             grid-template-rows: 1fr
             overflow: visible
 
-    :deep(.table-filters)
+    .table-filters
         display: flex
         flex-wrap: wrap
         align-items: center
@@ -239,14 +241,7 @@ export default {
         gap: 4px
 
         :deep(.filter-btn)
-            height: 35px
-            padding: 8px
-            border-radius: 8px
-            background: var(--button-background-color)
-            color: white
-            font-weight: bold
-            align-self: flex-end
-            transition: .2s ease
+            width: 120px
 
             opacity: 0
             visibility: hidden
@@ -256,24 +251,14 @@ export default {
                 visibility: visible
 
             &:hover
-                background: var(--button-background-color-hover)
+                background: var(--button-background-hover)
                 cursor: pointer
 
         :deep(.filter-showbtn)
-            display: flex
-            justify-content: center
-            gap: 6px
-            height: 35px
-            padding: 8px
-            border-radius: 8px
-            background: var(--button-background-color)
-            color: white
-            align-self: flex-end
-            transition: .2s ease
-            font-weight: bold
+            width: 120px
 
             &:hover
-                background: var(--button-background-color-hover)
+                background: var(--button-background-hover)
                 cursor: pointer
 
             &.active

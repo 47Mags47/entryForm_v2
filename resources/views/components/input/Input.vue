@@ -51,7 +51,10 @@ export default {
                     'bigFile', 'bigFiles',
                     'date', 'month',
                     'monthSelect', 'yearSelect', 'singleSelect', 'multiSelect',
-                    'singleSelectPopup', 'multiSelectPopup'
+                    'singleSelectPopup', 'multiSelectPopup',
+                    'checkboxFilter',
+                    'dateFilter',
+                    'multiSelectFilter', 'multiSelectPopupFilter',
                 ];
 
                 if (!validTypes.includes(value)) {

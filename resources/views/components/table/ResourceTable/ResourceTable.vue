@@ -266,7 +266,7 @@ export default {
         }
     },
 
-    async mounted() {
+    mounted() {
         this.subscribeChannels();
     },
     beforeUnmount() {

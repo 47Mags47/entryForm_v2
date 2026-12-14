@@ -80,7 +80,7 @@ export default {
         .header
             font-weight: 600
             line-height: 1.3
-        .filters form
+        .filters
             display: flex
             flex-wrap: wrap
             align-items: center
@@ -108,16 +108,16 @@ export default {
             tbody
                 tr.row-active
                     td:not([rowspan])
-                        background: color-mix(in srgb, var(--table-row-active-background-color) 40%, transparent)
+                        background: color-mix(in srgb, var(--table-row-background) 40%, transparent)
                 tr
                     transition: background 0.15s ease
                     &:nth-child(even)
-                        background: var(--table-row-background-color)
+                        background: var(--table-row-background)
 
                     td[rowspan]
-                        background: var(--table-row-background-color)
+                        background: var(--table-row-background)
                     &:hover
                         td:not([rowspan])
-                            background: var(--table-row-background-color-hover)
+                            background: var(--table-row-background-hover)
 
 </style>

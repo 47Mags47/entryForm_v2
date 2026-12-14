@@ -38,13 +38,12 @@ export default {
 <template>
     <div
         ref="popupHeader"
-        class="popup-header w-full min-h-[40px] h-[40px] cursor-grab bg-(--header-background-color) flex gap-3 items-center justify-end px-3!"
+        class="popup-header w-full h-[40px] cursor-grab bg-(--background-menu) flex gap-3 items-center justify-end"
         :class="{ 'cursor-grabbing': isDragging }"
     >
         <Button
             v-if="hasResize"
             type="main"
-            class="size-[25px]"
             @mousedown.stop
             @click.stop="onFullScreen"
         >
@@ -53,7 +52,6 @@ export default {
 
         <Button
             type="red"
-            class="size-[25px]"
             @mousedown.stop
             @click.stop="onClose"
         >
@@ -61,3 +59,11 @@ export default {
         </Button>
     </div>
 </template>
+
+<style lang="sass" scoped>
+.popup-header
+    padding: 1rem 0.8rem
+    :deep(button)
+        width: 25px
+        height: 25px
+</style>
