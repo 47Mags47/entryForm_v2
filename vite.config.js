@@ -47,7 +47,12 @@ export default defineConfig({
             port: env.VITE_ASSET_PORT,
         },
         watch: {
-            ignored: ['**/storage/framework/views/**'],
+            ignored: [
+                '**/vendor/**',
+                '**/node_modules/**',
+                './storage/**',
+                '**/tests/**',
+            ],
         },
     },
 });
