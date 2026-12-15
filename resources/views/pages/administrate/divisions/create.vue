@@ -11,10 +11,12 @@ export default {
 <template>
     <ResourceForm
         header="Новая запись (организация)"
+        :action="route('administrate.divisions.store')"
         :inputs="[
             {
                 type:       'singleSelectPopup',
-                name:       'city',
+                name:       'city_id',
+                label:      'Город',
                 header:     'Города',
                 url:        route('administrate.cities.index'),
                 columns: [
@@ -27,6 +29,11 @@ export default {
                         dataIndex: 'name'
                     }
                 ]
+            },
+            {
+                type:       'string',
+                name:       'name',
+                label:      'Наименование',
             }
         ]"
     />

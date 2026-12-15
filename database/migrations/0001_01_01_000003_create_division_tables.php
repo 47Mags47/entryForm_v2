@@ -26,6 +26,7 @@ return new class extends Migration
             $table->foreignId('city_id')->constrained(City::getTableName())->cascadeOnDelete();
 
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

@@ -231,14 +231,32 @@ export default {
     },
 
     watch: {
+        // Если data !== null, используем этот watch (следим за пропсом data компонента)
         data: {
             handler(val) {
+                if (val === null)
+                    return
+
                 this.resourceTableStore.setData(this.id,  val)
                 this.resourceTableStore.setMeta(this.id,  this.meta)
                 this.resourceTableStore.setLinks(this.id, this.links)
             },
             deep: true
-        }
+        },
+
+        // Если data === null, используем этот watch (следим за пропсами inertia)
+        '$page.props': {
+            async handler() {
+                if (this.data !== null)
+                    return
+
+                const response = await http.get(this.url);
+
+                this.resourceTableStore.setData(this.id, response.data.data);
+                this.resourceTableStore.setMeta(this.id, response.data.meta);
+                this.resourceTableStore.setLinks(this.id, response.data.links);
+            },
+        },
     },
 
     created() {

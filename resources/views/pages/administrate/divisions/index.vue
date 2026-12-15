@@ -1,11 +1,16 @@
 <script>
 import { ResourceTable } from '@components'
+import { usePage } from '@inertiajs/vue3';
 import { route } from 'ziggy-js';
 
 export default {
     components: {
         ResourceTable
     },
+
+    computed: {
+        divisions: () => usePage().props.divisions
+    }
 }
 </script>
 

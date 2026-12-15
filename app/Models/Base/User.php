@@ -16,8 +16,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\Access\Authorizable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\SoftDeletes;
 
 class User extends BaseModel implements AuthenticatableContract, AuthorizableContract, CanResetPasswordContract, MustVerifyEmailContract
 {
@@ -30,7 +28,6 @@ class User extends BaseModel implements AuthenticatableContract, AuthorizableCon
 
     use Notifiable;
 
-    use SoftDeletes;
     ### Настройки
     ##################################################
     protected $table = 'base__users';

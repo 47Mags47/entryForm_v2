@@ -3,13 +3,16 @@
 namespace App\Models\Administrate;
 
 use App\Classes\BaseModel;
+use App\Models\Base\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Models\Administrate\City;
 
 class Division extends BaseModel
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     ### Настройки
     ##################################################
@@ -29,5 +32,10 @@ class Division extends BaseModel
     public function city(): BelongsTo
     {
         return $this->belongsTo(City::class, 'city_id');
+    }
+
+    public function users(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'base__user_pivot_division', 'division_id', 'user_id');
     }
 }
