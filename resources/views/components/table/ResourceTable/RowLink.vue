@@ -1,12 +1,14 @@
 <script>
 import { defineAsyncComponent } from 'vue';
 import TableTd from '../components/TableTd.vue';
+import Button from '../../button/Button.vue';
+import Ico from '../../other/Ico.vue';
 
 export default {
     components: {
         TableTd,
-        Button:     defineAsyncComponent(() => import('../../button/Button.vue')),
-        Ico:        defineAsyncComponent(() => import('../../other/Ico.vue')),
+        Button,
+        Ico,
     },
 
     props: {
