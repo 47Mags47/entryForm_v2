@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests\Administrate;
 
-use App\Models\Administrate\Division;
 use Illuminate\Foundation\Http\FormRequest;
 
 class DivisionDestroyRequest extends FormRequest

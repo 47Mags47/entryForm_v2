@@ -6,10 +6,11 @@ use App\Classes\BaseModel;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\Administrate\Division;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class City extends BaseModel
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     ### Настройки
     ##################################################

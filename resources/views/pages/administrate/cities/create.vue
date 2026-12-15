@@ -1,44 +1,26 @@
 <script>
+import { ResourceForm } from '@components'
+
 export default {
-    components: {},
-    props: {
-        // DEFAULT
-        // HAS
-        // EVENTS
-        // OTHER
+    components: {
+        ResourceForm
     },
-
-    data() {
-        return {}
-    },
-    methods: {
-        // DEFAULT
-        // IS
-        // CHECK
-        // HANDLERS
-        // MATH
-        // OTHER
-    },
-
-    computed: {},
-    watch: {},
-
-    beforeCreate() {},
-    created() {},
-
-    beforeMount() {},
-    mounted() {},
-
-    beforeUpdate() {},
-    updated() {},
-
-    beforeUnmount() {},
-    unmounted() {},
 }
 </script>
 
 <template>
+    <ResourceForm
+        header="Новая запись (город)"
+        :action="route('administrate.cities.store')"
+        :inputs="[
+            {
+                type:       'string',
+                name:       'name',
+                label:      'Наименование',
+            }
+        ]"
+    />
 </template>
 
-<style lang="sass">
+<style lang="sass" scoped>
 </style>
