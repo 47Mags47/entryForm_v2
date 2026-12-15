@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Administrate;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Administrate\DivisionDestroyRequest;
 use App\Http\Requests\Administrate\DivisionStoreRequest;
 use App\Http\Requests\Administrate\DivisionUpdateRequest;
 use App\Models\Administrate\Division;
@@ -57,8 +58,19 @@ class DivisionController extends Controller
         return redirect()->route('administrate.divisions.index')->with('success', 'Запись успешно обновлена');
     }
 
-    public function destroy(Division $division)
+    public function destroy(DivisionDestroyRequest $request, Division $division)
     {
+        $data = $request->validated();
+        if (!$data['confirmed'])
+            return response()->json([
+                'records_deleted' => [
+                    [
+                        'name' => 'Пользователи',
+                        'count' => count($division->users),
+                    ],
+                ]
+            ]);
+
         $division->delete();
         $division->users()
             ->newPivotStatement()

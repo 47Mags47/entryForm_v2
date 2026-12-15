@@ -115,7 +115,7 @@ export default {
     <div
         v-if="isLoading"
         :class="isFullSize ? 'fixed inset-0' : 'absolute size-full'"
-        class="z-[10000] flex items-center justify-center
+        class="z-[10001] flex items-center justify-center
             text-(--overlay-text) font-bold text-xl
             bg-black/10 backdrop-blur-[1px]"
     >

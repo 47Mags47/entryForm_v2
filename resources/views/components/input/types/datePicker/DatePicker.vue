@@ -13,7 +13,7 @@ export default {
         Label,
         FormItem,
         DateInputBetween,
-        PopupWrapper,
+        BasePopup,
         DateInputPopup
     },
     props: {
@@ -286,7 +286,7 @@ export default {
         />
 
         <Transition name="popup">
-            <PopupWrapper
+            <BasePopup
                 v-if="localIsOpen"
                 :width="mode === 'date' ? '430px' : '300px'"
                 :height="mode === 'date' ? '495px' : '420px'"
@@ -313,7 +313,7 @@ export default {
                     :onClick="dayClickHandler"
                     :selectedDate="getValue"
                 />
-            </PopupWrapper>
+            </BasePopup>
         </Transition>
 
         <div v-if="showAvailable" class="avaible-date-container">

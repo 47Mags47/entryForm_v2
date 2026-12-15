@@ -5,6 +5,7 @@ import TableTd from '../../components/TableTd.vue';
 import RowLink from '../RowLink.vue';
 import Button from '../../../button/Button.vue';
 import Ico from '../../../other/Ico.vue';
+import DeletePopupWarning from './DeletePopupWarning.vue';
 
 export default {
     components: {
@@ -13,6 +14,7 @@ export default {
         TableTd,
         Button,
         Ico,
+        DeletePopupWarning,
     },
     props: {
         // DEFAULT
@@ -35,6 +37,10 @@ export default {
         rowClasses: {
             type: [Array, String, Function, Object],
             default: null
+        },
+        url: {
+            type: String,
+            default: () => window.location.href
         },
 
         // ICO
@@ -64,6 +70,10 @@ export default {
             type: [Boolean, Function],
             default: false,
         },
+        hasDeleteWarningPopup: {
+            type: [Boolean, Function],
+            default: false,
+        },
 
         // HANDLERS
         onShow: {
@@ -82,6 +92,12 @@ export default {
             type: Function,
             default: null
         },
+    },
+
+    data() {
+        return {
+            deleteWarningRow: {},
+        }
     },
 
     methods: {
@@ -107,6 +123,11 @@ export default {
             return typeof this.hasDeleteButton === 'function'
                 ? this.hasDeleteButton(row)
                 : this.hasDeleteButton
+        },
+        checkHasDeleteWarningPopup(row) {
+            return typeof this.hasDeleteWarningPopup === 'function'
+                ? this.hasDeleteWarningPopup(row)
+                : this.hasDeleteWarningPopup
         },
 
         // GETTERS
@@ -156,6 +177,37 @@ export default {
                 return returned
             }
         },
+        getDeleteWarningUrl(row) {
+            return new URL(location.href).origin + new URL(location.href).pathname + '/' + row.id
+        },
+
+        // HANDLERS
+        deleteClickHandler(row, confirmed=false) {
+            if (this.checkHasDeleteWarningPopup(row) && !confirmed)
+                http.delete(this.getDeleteWarningUrl(row), {
+                    data: {
+                        id: row.id,
+                        confirmed: false,
+                    }
+                })
+                .then((response) => {
+                    this.deleteWarningRow = {
+                        id: row.id,
+                        ...response.data
+                    };
+                })
+
+            else
+                this.onDelete(row, {
+                    id: row.id,
+                    confirmed: true
+                });
+        },
+
+        closeDeletePopupHandler(row) {
+            if (this.deleteWarningRow.id === row.id)
+                this.deleteWarningRow = {}
+        }
     },
 };
 </script>
@@ -184,9 +236,17 @@ export default {
             </template>
 
             <TableTd v-if="checkRowHasDeleteButton(row)">
-                <Button type="red" @click="() => onDelete(row)">
+                <Button type="red" @click.stop="() => deleteClickHandler(row)">
                     <Ico :type="typeof deleteButtonIco === 'function' ? deleteButtonIco(row) : deleteButtonIco" />
                 </Button>
+                <Transition name="popup">
+                    <DeletePopupWarning
+                        v-if="checkHasDeleteWarningPopup(row) && deleteWarningRow.id === row.id"
+                        :row="deleteWarningRow"
+                        :on-close="closeDeletePopupHandler"
+                        :on-delete="deleteClickHandler"
+                    />
+                </Transition>
             </TableTd>
 
             <TableTd v-if="checkRowHasShowButton(row)">

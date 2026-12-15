@@ -35,7 +35,7 @@ class UserController extends Controller
 
         $request->session()->put('current_division_id', user()->divisions()->first()->id);
 
-        return redirect()->intended('dashboard');
+        return redirect()->route('dashboard.index');
     }
     public function login(UserLoginRequest $request): RedirectResponse
     {
@@ -45,7 +45,7 @@ class UserController extends Controller
             if (user()->divisions->count() === 1) {
                 $request->session()->put('current_division_id', user()->divisions()->first()->id);
 
-                return redirect()->intended('dashboard.index');
+                return redirect()->route('dashboard.index');
             }
 
             else if (user()->divisions->count() > 1)

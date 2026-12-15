@@ -52,6 +52,10 @@ export default {
             type: [Boolean, Function],
             default: false,
         },
+        hasDeleteWarningPopup: {
+            type: [Boolean, Function],
+            default: true,
+        },
         hasSearchInput: {
             type: [Boolean, Function],
             default: true
@@ -93,9 +97,13 @@ export default {
         },
         onDeleteButtonClick: {
             type: Function,
-            default: (row) => {
+            default: (row, params={}) => {
                 let url = new URL(location.href)
-                router.delete(url.origin + url.pathname + '/' + row.id)
+                router.delete(url.origin + url.pathname + '/' + row.id,
+                    {
+                        data: params,
+                    }
+                );
             }
         },
         onSearchInput: {
@@ -351,6 +359,7 @@ export default {
             <LoadingOverlay :request-id="id"/>
             <ResourceTableBody
                 :id
+                :url
                 :data="table.data"
                 :columns="visibleColumns"
                 :row-links="visibleRowLinks"
@@ -358,6 +367,7 @@ export default {
                 :has-show-button
                 :has-edit-button
                 :has-delete-button
+                :has-delete-warning-popup
                 :show-button-ico
                 :edit-button-ico
                 :delete-button-ico
