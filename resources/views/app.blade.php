@@ -8,7 +8,7 @@
     @vite('resources/js/app.js')
     @inertiaHead
 </head>
-<body class="bg-(--background)">
+<body class="text-(--text) bg-(--background)">
     @inertia
 </body>
 </html>

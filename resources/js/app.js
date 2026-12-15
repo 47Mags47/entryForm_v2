@@ -8,6 +8,7 @@ import { createPinia } from 'pinia'
 import * as directives from './directives'
 import './helpers';
 import './reset';
+import './other';
 
 // VUE
 import { MainLayout }     from '@layouts'

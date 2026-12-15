@@ -61,6 +61,9 @@ export {
 
     X                           as x,
 
+    Moon                        as moon,
+    Sun                         as sun,
+
     Lock                        as lock,
 
     CircleQuestionMark,
