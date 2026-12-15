@@ -86,7 +86,7 @@ export default {
     position: relative
     display: flex
     flex-direction: column
-    gap: 15px
+    gap: 25px
     align-items: center
 
     padding: 10px

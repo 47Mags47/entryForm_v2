@@ -16,7 +16,7 @@ export default {
     computed: {
         currentUser: () => usePage().props.current_user,
         isAuthenticated() {
-            return ![null, undefined].includes(this.currentUser);
+            return ![null, undefined].includes(this.currentUser?.data.current_division);
         },
     },
 }
