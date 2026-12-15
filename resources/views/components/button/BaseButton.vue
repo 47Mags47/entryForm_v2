@@ -69,7 +69,7 @@ export default {
     justify-content: center
     align-items: center
     gap: 5px
-    width: 100%
+    width: fit-content
 
     border: none
     background: none

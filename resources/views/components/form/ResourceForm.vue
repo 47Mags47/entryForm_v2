@@ -74,7 +74,12 @@ export default {
             >
                 <Input                :type="input.type"        v-bind="prepareProps(input)" />
             </FormItem>
-            <Button type="main" v-if="hasSubmit" :disabled="sbmDisabled" isSubmit>{{ sbm }}</Button>
+            <Button type="main" v-if="hasSubmit" class="submit-button" :disabled="sbmDisabled" isSubmit>{{ sbm }}</Button>
         </template>
     </VerticalForm>
 </template>
+
+<style lang="sass" scoped>
+:deep(.submit-button.button)
+    width: 100%
+</style>

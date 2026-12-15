@@ -1,7 +1,7 @@
 <script>
 export default {
     props: {
-        caption: {
+        header: {
             type: String,
             default: null,
         },
@@ -16,8 +16,8 @@ export default {
 <template>
     <div class="table-container">
         <div class="table-header">
-            <div class="header" v-if="caption !== null">
-                <h3> {{ caption }} </h3>
+            <div class="header" v-if="header !== null">
+                <h3> {{ header }} </h3>
             </div>
 
             <div v-if="'filters' in $slots" class="filters">

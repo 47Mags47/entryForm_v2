@@ -11,7 +11,7 @@ export default {
 
 <template>
     <ResourceTable
-        caption="Города"
+        header="Города"
         hasCreateButton
         hasEditButton
         hasDeleteButton

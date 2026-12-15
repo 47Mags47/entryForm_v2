@@ -11,7 +11,7 @@ export default {
 
 <template>
     <ResourceTable
-        caption="Организации"
+        header="Организации"
         hasCreateButton
         hasEditButton
         hasDeleteButton
@@ -52,7 +52,7 @@ export default {
             {
                 type: 'multiSelectPopupFilter',
                 url: route('administrate.cities.index'),
-                caption: 'Города',
+                header: 'Города',
                 name: 'city.id',
                 filterName: 'city',
                 columns: [

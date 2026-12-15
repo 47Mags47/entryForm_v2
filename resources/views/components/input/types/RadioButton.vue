@@ -16,8 +16,8 @@ export default {
 .base-input[type="radio"]
         appearance: none
         -webkit-appearance: none
-        width: 11px
-        height: 11px
+        width: 13px
+        height: 13px
         border: var(--border)
         border-radius: 100%
         cursor: pointer
