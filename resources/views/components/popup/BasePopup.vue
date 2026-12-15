@@ -165,6 +165,9 @@ export default {
         },
 
         startDrag(event) {
+            if (this.isFullScreen)
+                return
+
             const popupRef = this.$refs.popup
             const popupRect = popupRef.getBoundingClientRect()
 
