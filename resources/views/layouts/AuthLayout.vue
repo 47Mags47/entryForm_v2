@@ -14,6 +14,7 @@ export default {
             :has-divisions="true"
             :has-cities="true"
             :has-logout="true"
+            :has-alerts="true"
         />
 
         <div class="auth-layout-content">
