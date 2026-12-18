@@ -1,13 +1,16 @@
 <script>
 import { Button, Ico } from '@components'
+import AlertsPopup from './AlertsPopup/AlertsPopup.vue';
 
 export default {
     components: {
         Button,
-        Ico
+        Ico,
+        AlertsPopup
     },
 
     props: {
+        // BUTTONS
         hasDashboard: {
             type: Boolean,
             default: true,
@@ -24,40 +27,63 @@ export default {
             type: Boolean,
             default: true,
         },
+
+        // OTHER
+        hasAlerts: {
+            type: Boolean,
+            default: true,
+        },
     },
 
     computed: {
-        buttons() {
+        items() {
             return [
                 {
-                    type: 'main',
-                    icon: 'user',
-                    label: 'Личный кабинет',
+                    component: 'Button',
+                    props: {
+                        type: 'main',
+                        icon: 'user',
+                        label: 'Личный кабинет',
+                    },
                     visible: this.hasDashboard,
                     handler: () => router.get(route('dashboard.index'))
                 },
                 {
-                    type: 'main',
-                    icon: 'building2',
-                    label: 'Организации',
+                    component: 'Button',
+                    props: {
+                        type: 'main',
+                        icon: 'building2',
+                        label: 'Организации',
+                    },
                     visible: this.hasDivisions,
                     handler: () => router.get(route('administrate.divisions.index'))
                 },
                 {
-                    type: 'main',
-                    icon: 'building',
-                    label: 'Города',
+                    component: 'Button',
+                    props: {
+                        type: 'main',
+                        icon: 'building',
+                        label: 'Города',
+                    },
                     visible: this.hasCities,
                     handler: () => router.get(route('administrate.cities.index'))
                 },
                 {
-                    type: 'red',
-                    icon: 'logout',
-                    label: 'Выйти',
+                    component: 'Button',
+                    props: {
+                        type: 'red',
+                        icon: 'logout',
+                        label: 'Выйти',
+                    },
                     visible: this.hasLogout,
                     handler: () => router.post(route('auth.user.logout'))
                 },
-            ].filter(button => button.visible);
+                {
+                    component: 'AlertsPopup',
+                    visible: this.hasAlerts,
+                    handler: () => {}
+                }
+            ].filter(item => item.visible);
         },
     },
 }
@@ -65,8 +91,8 @@ export default {
 
 <template>
     <div class="auth-header">
-        <Button
-            v-for="(button, index) in buttons"
+        <!-- <Button
+            v-for="(button, index) in items"
             :key="index"
             :type="button.type"
             class="auth-header-item"
@@ -77,7 +103,23 @@ export default {
             <div class="auth-header-item-tooltip">
                 <span> {{ button.label }} </span>
             </div>
-        </Button>
+        </Button> -->
+        <component
+            :is="item.component"
+            v-for="(item, index) in items"
+            :key="index"
+            @click="item.handler"
+            class="auth-header-item"
+            :class="{ 'auth-header-logout': item.component === 'Button' && item.props.icon === 'logout' }"
+            v-bind="item.props"
+        >
+            <template v-if="item.component === 'Button'">
+                <Ico :type="item.props.icon" />
+                <div class="auth-header-item-tooltip">
+                    <span>{{ item.props.label }}</span>
+                </div>
+            </template>
+        </component>
     </div>
 </template>
 

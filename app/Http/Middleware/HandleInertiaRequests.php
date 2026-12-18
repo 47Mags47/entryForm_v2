@@ -39,6 +39,23 @@ class HandleInertiaRequests extends Middleware
     {
         $shared = parent::share($request);
 
+        // Flash
+        $shared['flash'] = [];
+        if ($request->session()->has('success'))
+            $shared['flash']['success'] = [$request->session()->get('success')];
+
+        if ($request->session()->has('error'))
+            $shared['flash']['error'] = [$request->session()->get('error')];
+
+        if ($request->session()->has('info'))
+            $shared['flash']['info'] = [$request->session()->get('info')];
+
+        if ($request->session()->has('warning'))
+            $shared['flash']['warning'] = [$request->session()->get('warning')];
+
+        if ($request->session()->has('loading'))
+            $shared['flash']['loading'] = [$request->session()->get('loading')];
+
         // User
         if (Auth::user() !== null)
             $shared['current_user'] = CurrentUserResource::make(Auth::user());
