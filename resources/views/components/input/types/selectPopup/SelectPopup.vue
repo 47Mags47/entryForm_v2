@@ -24,17 +24,12 @@ export default {
 
                 return true;
             },
-        },
-
-        hidden: {
-            type: Boolean,
-            default: false,
         }
     }
 }
 </script>
 
 <template>
-    <SingleSelectPopup v-if="type === 'singleSelectPopup' && !hidden" v-bind="$attrs" />
-    <MultiSelectPopup  v-if="type === 'multiSelectPopup'  && !hidden" v-bind="$attrs" />
+    <SingleSelectPopup v-if="type === 'singleSelectPopup'" v-bind="$attrs" />
+    <MultiSelectPopup  v-if="type === 'multiSelectPopup'"  v-bind="$attrs" />
 </template>

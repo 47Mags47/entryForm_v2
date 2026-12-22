@@ -27,19 +27,14 @@ export default {
 
                 return true;
             },
-        },
-
-        hidden: {
-            type: Boolean,
-            default: false,
         }
     }
 }
 </script>
 
 <template>
-    <SingleSelect v-if="type === 'singleSelect' && !hidden" v-bind="$attrs" />
-    <MultiSelect  v-if="type === 'multiSelect'  && !hidden" v-bind="$attrs" />
-    <MonthSelect  v-if="type === 'monthSelect'  && !hidden" v-bind="$attrs" />
-    <YearSelect   v-if="type === 'yearSelect'   && !hidden" v-bind="$attrs" />
+    <SingleSelect v-if="type === 'singleSelect'" v-bind="$attrs" />
+    <MultiSelect  v-if="type === 'multiSelect'"  v-bind="$attrs" />
+    <MonthSelect  v-if="type === 'monthSelect'"  v-bind="$attrs" />
+    <YearSelect   v-if="type === 'yearSelect'"   v-bind="$attrs" />
 </template>

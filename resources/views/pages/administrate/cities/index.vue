@@ -27,11 +27,15 @@ export default {
             {
                 title:      'ID',
                 dataIndex:  'id',
-                width:      '100px'
+                width:      '100px',
+                hasSort:    true,
+                sortName:   'id'
             },
             {
                 title: 'Наименование',
                 dataIndex: 'name',
+                hasSort:    true,
+                sortName:   'name'
             },
         ]"
     />

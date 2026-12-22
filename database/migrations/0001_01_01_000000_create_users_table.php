@@ -3,6 +3,7 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use App\Models\Base\User;
 
 return new class extends Migration
 {
@@ -24,6 +25,25 @@ return new class extends Migration
             $table->boolean('password_expired')->default(false);
 
             $table->rememberToken();
+            $table->timestamps();
+        });
+
+        Schema::create('base__user_table_params', function (Blueprint $table) {
+            $table->id();
+
+            $table->string('model');
+
+            $table->foreignId('user_id')
+                ->constrained(User::getTableName())
+                ->cascadeOnDelete()
+                ->cascadeOnUpdate();
+
+            $table->boolean('is_http');
+            $table->json('filters')->nullable();
+            $table->json('sort')->nullable();
+
+            $table->integer('page');
+
             $table->timestamps();
         });
 
@@ -50,6 +70,7 @@ return new class extends Migration
     {
         Schema::dropIfExists('laravel__sessions');
         Schema::dropIfExists('laravel__password_reset_tokens');
+        Schema::dropIfExists('base__user_table_params');
         Schema::dropIfExists('base__users');
     }
 };

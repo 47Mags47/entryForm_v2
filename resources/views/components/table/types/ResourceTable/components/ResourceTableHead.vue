@@ -89,7 +89,7 @@ export default {
 
 <style lang="sass" scoped>
 .col-sorted
-    color: var(--text-color-2)
+    color: var(--text-2)
 .column-indicators
     display: flex
     gap: 5px

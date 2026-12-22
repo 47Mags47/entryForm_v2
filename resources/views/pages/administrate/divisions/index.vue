@@ -28,6 +28,9 @@ export default {
                 title: 'Город',
                 dataIndex: 'city.name',
                 width: '200px',
+                hasSort:    true,
+                sortName:   'city.name',
+                filterName: 'city.id',
                 rowspan: (row, index, data) => {
                     const cityName = row.city?.name;
 
@@ -48,11 +51,15 @@ export default {
             {
                 title:      'ID',
                 dataIndex:  'id',
-                width:      '100px'
+                width:      '100px',
+                hasSort:    true,
+                sortName:   'id',
             },
             {
                 title:      'Наименование',
-                dataIndex:  'name'
+                dataIndex:  'name',
+                hasSort:    true,
+                sortName:   'name'
             }
         ]"
         :filters="[
@@ -61,7 +68,6 @@ export default {
                 url: route('administrate.cities.index'),
                 header: 'Города',
                 name: 'city.id',
-                filterName: 'city',
                 columns: [
                     {
                         title: 'ID',

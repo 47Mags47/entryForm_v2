@@ -23,11 +23,11 @@ class Division extends BaseModel
         'city_id',
     ];
 
-    public array $searchColumns = ['id', 'name'];
+    public static array $searchColumns = ['id', 'name'];
 
-    public array $sortableColumns = ['id', 'name', 'city.name'];
-    public array $filterableColumns = ['city.id'];
-    public array $filterOperators = ['city.id' => 'in'];
+    public static array $sortableColumns = ['id', 'name', 'city.name'];
+    public static array $filterableColumns = ['city.id'];
+    public static array $filterOperators = ['city.id' => 'in'];
 
     public function city(): BelongsTo
     {
