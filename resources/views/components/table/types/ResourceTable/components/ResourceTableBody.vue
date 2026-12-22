@@ -1,11 +1,11 @@
 <script>
-import { h } from 'vue';
-import TableRow from '../../components/TableRow.vue';
-import TableTd from '../../components/TableTd.vue';
-import RowLink from '../RowLink.vue';
-import Button from '../../../button/Button.vue';
-import Ico from '../../../other/Ico.vue';
-import DeletePopupWarning from './DeletePopupWarning.vue';
+import { h }                from 'vue';
+import TableRow             from '../../components/TableRow.vue';
+import TableTd              from '../../components/TableTd.vue';
+import RowLink              from '../RowLink.vue';
+import Button               from '../../../../button/Button.vue';
+import Ico                  from '../../../../other/Ico.vue';
+import DeletePopupWarning   from './DeletePopupWarning.vue';
 
 export default {
     components: {
@@ -20,7 +20,7 @@ export default {
         // DEFAULT
         id: {
             type: String,
-            default: `resource-table:${window.location.pathname}`
+            default: () => window.location.pathname
         },
         data: {
             type: Array,

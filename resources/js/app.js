@@ -2,7 +2,6 @@
 import { createApp, h } from 'vue'
 import { createInertiaApp, router } from '@inertiajs/vue3'
 import { ZiggyVue, route } from 'ziggy-js'
-import { createPinia } from 'pinia'
 
 // JS
 import * as directives from './directives'
@@ -20,8 +19,6 @@ import '../sass/app.sass'
 
 globalThis.router = router
 globalThis.route  = route
-
-const pinia = createPinia()
 
 createInertiaApp({
     resolve: name => {
@@ -45,7 +42,6 @@ createInertiaApp({
 
         app.use(plugin)
         app.use(ZiggyVue)
-        app.use(pinia)
         app.directive('tooltip',      directives.tooltip)
         app.directive("outsideClick", directives.outsideClick)
         app.mount(el);

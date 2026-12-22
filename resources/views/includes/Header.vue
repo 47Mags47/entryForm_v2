@@ -91,19 +91,6 @@ export default {
 
 <template>
     <div class="auth-header">
-        <!-- <Button
-            v-for="(button, index) in items"
-            :key="index"
-            :type="button.type"
-            class="auth-header-item"
-            :class="{ 'auth-header-logout': button.icon === 'logout' }"
-            @click="button.handler"
-        >
-            <Ico :type="button.icon" />
-            <div class="auth-header-item-tooltip">
-                <span> {{ button.label }} </span>
-            </div>
-        </Button> -->
         <component
             :is="item.component"
             v-for="(item, index) in items"
@@ -125,7 +112,7 @@ export default {
 
 <style lang="sass">
 .auth-header
-    position: relative
+    position: fixed
     display: flex
     flex-direction: column
     gap: 25px
@@ -133,6 +120,7 @@ export default {
 
     padding: 10px
     width: 4rem
+    height: 100dvh
 
     background: var(--menu-background)
 

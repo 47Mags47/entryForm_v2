@@ -1,7 +1,7 @@
 <script>
-import { router, usePage } from '@inertiajs/vue3';
-import ResourceTable from '../ResourceTable/ResourceTable.vue';
-import Ico from '../../other/Ico.vue';
+import { router, usePage }  from '@inertiajs/vue3';
+import ResourceTable        from '../ResourceTable/ResourceTable.vue';
+import Ico                  from '../../../other/Ico.vue';
 
 export default {
     components: {
@@ -23,10 +23,16 @@ export default {
         hasErrorCollumn: {
             type: Boolean,
             default: true
+        },
+        propName: {
+            type: String,
+            default: 'files'
         }
     },
     computed: {
-        files: () => usePage().props.files,
+        files() {
+            return usePage().props[this.propName]
+        },
         newColumns() {
             return [
                 {

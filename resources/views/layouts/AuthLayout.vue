@@ -28,9 +28,11 @@ export default {
     height: 100dvh
     width: 100dvw
 
-    display: flex
-
     .auth-layout-content
-        flex: 1
+        position: relative
+        height: 100dvh
+        margin-left: 56px
         padding: 20px 0 20px 30px
+        overflow-y: auto
+        @include scroll()
 </style>

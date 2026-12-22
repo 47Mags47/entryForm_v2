@@ -1,11 +1,10 @@
 <script>
-import { ResourceTable } from '@components'
 import { usePage } from '@inertiajs/vue3';
-import { route } from 'ziggy-js';
+import { Table }   from '@components'
 
 export default {
     components: {
-        ResourceTable
+        Table
     },
 
     computed: {
@@ -15,12 +14,15 @@ export default {
 </script>
 
 <template>
-    <ResourceTable
+    <Table
+        type="main"
         header="Организации"
         hasCreateButton
         hasEditButton
         hasDeleteButton
-        :url="route('administrate.divisions.index')"
+        :data="divisions?.data"
+        :meta="divisions?.meta"
+        :links="divisions?.links"
         :columns="[
             {
                 title: 'Город',

@@ -1,21 +1,28 @@
 <script>
-import { ResourceTable } from '@components'
-import { route } from 'ziggy-js';
+import { usePage }  from '@inertiajs/vue3';
+import { Table }    from '@components'
 
 export default {
     components: {
-        ResourceTable
+        Table
     },
+
+    computed: {
+        cities: () => usePage().props.cities
+    }
 }
 </script>
 
 <template>
-    <ResourceTable
+    <Table
+        type="main"
         header="Города"
         hasCreateButton
         hasEditButton
         hasDeleteButton
-        :url="route('administrate.cities.index')"
+        :data="cities?.data"
+        :meta="cities?.meta"
+        :links="cities?.links"
         :columns="[
             {
                 title:      'ID',

@@ -17,7 +17,7 @@ export default {
                 type:       'string',
                 name:       'name',
                 label:      'Наименование',
-            }
+            },
         ]"
     />
 </template>

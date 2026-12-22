@@ -13,7 +13,12 @@ export default {
     props: {
         type: {
             type: String,
-            default: 'multiSelect'
+            default: 'multiSelectFilter'
+        },
+
+        hidden: {
+            type: Boolean,
+            default: false,
         }
     }
 
@@ -22,9 +27,9 @@ export default {
 </script>
 
 <template>
-    <CheckboxFilter           v-if="type === 'checkbox'"           hasClear v-bind="$attrs" />
-    <MultiSelectFilter        v-if="type === 'multiSelect'"        hasClear v-bind="$attrs" />
-    <MultiSelectPopupFilter   v-if="type === 'multiSelectPopup'"   hasClear v-bind="$attrs" />
-    <DateFilter               v-if="type === 'date'"               hasClear v-bind="$attrs" />
-    <DateFilter               v-if="type === 'month'"              hasClear v-bind="$attrs"  mode="month"/>
+    <CheckboxFilter           v-if="type === 'checkboxFilter'         && !hidden" hasClear v-bind="$attrs" />
+    <MultiSelectFilter        v-if="type === 'multiSelectFilter'      && !hidden" hasClear v-bind="$attrs" />
+    <MultiSelectPopupFilter   v-if="type === 'multiSelectPopupFilter' && !hidden" hasClear v-bind="$attrs" />
+    <DateFilter               v-if="type === 'dateFilter'             && !hidden" hasClear v-bind="$attrs" />
+    <DateFilter               v-if="type === 'monthFilter'            && !hidden" hasClear v-bind="$attrs"  mode="month"/>
 </template>

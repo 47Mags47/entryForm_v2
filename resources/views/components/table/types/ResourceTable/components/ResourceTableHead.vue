@@ -1,10 +1,11 @@
 <script>
-import TableRow from '../../components/TableRow.vue';
-import TableTh from '../../components/TableTh.vue';
-import Ico from '../../../other/Ico.vue';
-import { useResourceTableStore } from '@storage';
+import TableRow                     from '../../components/TableRow.vue';
+import TableTh                      from '../../components/TableTh.vue';
+import Ico                          from '../../../../other/Ico.vue';
 
 export default {
+    inject: ['query'],
+
     components: {
         TableRow,
         TableTh,
@@ -14,47 +15,39 @@ export default {
     props: {
         id: {
             type: String,
-            default: `resource-table:${window.location.pathname}`
+            default: () => window.location.pathname
         },
         tableHeadValues: {
             type: Array,
             default: () => []
-        }
-    },
-
-    data() {
-        return {
-            currentSort: {},
-            resourceTableStore: useResourceTableStore(),
-        }
+        },
+        sort: {
+            type: Object,
+            default: () => ({})
+        },
+        url: {
+            type: String,
+            default: () => window.location.pathname
+        },
     },
 
     methods: {
         sortClickHandler(name) {
             if (!name)
-                return;
+                return
 
-            const direction = this.currentSort[name] === 'asc'
+            const direction = this.sort[name] === 'asc'
                 ? 'desc'
                 : 'asc'
 
-            this.currentSort[name] = direction
-
-            http.get(window.location.pathname, {
-                    params: {
-                        sort: {
-                            [name]: direction
-                        },
-                    },
-                    requestId: this.id
-                })
-                .then(function(response){
-                    this.resourceTableStore.setData(this.id, response.data.data)
-                    this.resourceTableStore.setMeta(this.id, response.data.meta)
-                    this.resourceTableStore.setLinks(this.id, response.data.links)
-                }.bind(this))
+            this.query({
+                sort: {
+                    [name]: direction
+                },
+            })
         },
     },
+
 }
 </script>
 
@@ -72,7 +65,7 @@ export default {
                 :class="{ 'cursor-pointer': thValue.hasSort }"
                 @click="sortClickHandler(thValue.sortName)"
             >
-                <span>
+                <span :class="{'col-sorted': thValue.hasSort && sort.hasOwnProperty(thValue.sortName)}">
                     {{ thValue.title }}
                 </span>
 
@@ -86,7 +79,7 @@ export default {
                         v-if="thValue.hasSort"
                         type="triangle"
                         fill
-                        :class="this.currentSort[thValue.sortName] === 'asc' ? '' : 'rotate-180'"
+                        :class="this.sort[thValue.sortName] === 'asc' ? '' : 'rotate-180'"
                     />
                 </div>
             </div>
@@ -95,6 +88,8 @@ export default {
 </template>
 
 <style lang="sass" scoped>
+.col-sorted
+    color: var(--text-color-2)
 .column-indicators
     display: flex
     gap: 5px
