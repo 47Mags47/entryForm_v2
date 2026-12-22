@@ -32,7 +32,7 @@ export default {
         position: relative
         height: 100dvh
         margin-left: 56px
-        padding: 20px 0 20px 30px
+        padding: 0 0 20px 30px
         overflow-y: auto
         @include scroll()
 </style>
