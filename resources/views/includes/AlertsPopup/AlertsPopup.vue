@@ -60,8 +60,16 @@ export default {
         // Показываем сообщения, если они уже есть при загрузке страницы
         this.showAlerts(usePage().props.flash);
 
-        // Показываем сообщения после Inertia-переходов
-        this.removeNavigateListener = router.on('navigate', () => {
+        this.removeSuccessListener = router.on('success', () => {
+            this.showAlerts(usePage().props.flash);
+        });
+        this.removeSuccessListener = router.on('error', () => {
+            this.showAlerts(usePage().props.flash);
+        });
+        this.removeSuccessListener = router.on('warning', () => {
+            this.showAlerts(usePage().props.flash);
+        });
+        this.removeSuccessListener = router.on('info', () => {
             this.showAlerts(usePage().props.flash);
         });
     },
