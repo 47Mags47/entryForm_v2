@@ -9,7 +9,7 @@ export default {
 </script>
 
 <template>
-    <BaseButton color="teal">
+    <BaseButton color="main">
         <template v-if="'default' in $slots">
             <slot name="default" />
         </template>
@@ -17,7 +17,7 @@ export default {
 </template>
 
 <style lang="sass" scoped>
-.button.teal-button
+.button.main-button
     background: var(--button-background)
     color:      var(--button-text)
     &:hover, &.active
