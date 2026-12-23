@@ -1,12 +1,14 @@
 <script>
 import { Button, Ico } from '@components'
 import AlertsPopup from './AlertsPopup/AlertsPopup.vue';
+import Theme from './Theme.vue';
 
 export default {
     components: {
         Button,
         Ico,
-        AlertsPopup
+        AlertsPopup,
+        Theme,
     },
 
     props: {
@@ -22,6 +24,10 @@ export default {
         hasCities: {
             type: Boolean,
             default: false,
+        },
+        hasTheme: {
+            type: Boolean,
+            default: true
         },
         hasLogout: {
             type: Boolean,
@@ -43,8 +49,8 @@ export default {
                     props: {
                         type: 'main',
                         icon: 'user',
-                        label: 'Личный кабинет',
                     },
+                    label: 'Личный кабинет',
                     visible: this.hasDashboard,
                     handler: () => router.get(route('dashboard.index'))
                 },
@@ -53,8 +59,8 @@ export default {
                     props: {
                         type: 'main',
                         icon: 'building2',
-                        label: 'Организации',
                     },
+                    label: 'Организации',
                     visible: this.hasDivisions,
                     handler: () => router.get(route('administrate.divisions.index'))
                 },
@@ -63,18 +69,29 @@ export default {
                     props: {
                         type: 'main',
                         icon: 'building',
-                        label: 'Города',
                     },
+                    label: 'Города',
                     visible: this.hasCities,
                     handler: () => router.get(route('administrate.cities.index'))
+                },
+                {
+                    component: 'Theme',
+                    props: {
+                        icon: 'sun'
+                    },
+                    label:     'Тема',
+                    position:  'bottom',
+                    visible:    this.hasTheme,
+                    handler:    () => {}
                 },
                 {
                     component: 'Button',
                     props: {
                         type: 'red',
                         icon: 'logout',
-                        label: 'Выйти',
                     },
+                    label: 'Выйти',
+                    position: 'bottom',
                     visible: this.hasLogout,
                     handler: () => router.post(route('auth.user.logout'))
                 },
@@ -97,13 +114,13 @@ export default {
             :key="index"
             @click="item.handler"
             class="auth-header-item"
-            :class="{ 'auth-header-logout': item.component === 'Button' && item.props.icon === 'logout' }"
+            :class="{ 'auth-header-theme': item.component === 'Theme'}"
             v-bind="item.props"
         >
-            <template v-if="item.component === 'Button'">
+            <template v-if="item.component !== 'AlertsPopup'">
                 <Ico :type="item.props.icon" />
                 <div class="auth-header-item-tooltip">
-                    <span>{{ item.props.label }}</span>
+                    <span>{{ item.label }}</span>
                 </div>
             </template>
         </component>
@@ -126,7 +143,7 @@ export default {
 
     z-index: 10000
 
-    .auth-header-logout
+    .auth-header-theme
         margin-top: auto
 
     .auth-header-item-tooltip
