@@ -30,7 +30,7 @@ export default {
 
             border-radius: $border-radius
 
-            .slot-form-body-container
+            .slot-form-content-container
                 display: flex
                 flex-direction: column
                 gap: 10px

@@ -67,9 +67,11 @@ export default {
     padding-bottom: 15px
     border-bottom: 1px solid #ccc
 
-    .ico-container
-        width: fit-content
-        flex-shrink: 0
+    button
+        width: 7rem
+        .ico-container
+            width: fit-content
+            flex-shrink: 0
 
 
 .form-content-wrapper

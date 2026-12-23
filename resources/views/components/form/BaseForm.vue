@@ -58,7 +58,7 @@ export default {
                     <h3>{{ header }}</h3>
                 </template>
             </div>
-            <div v-if="'content' in $slots" class="slot-form-body-container">
+            <div v-if="'content' in $slots" class="slot-form-content-container">
                 <slot name="content" />
             </div>
             <div v-if="'footer' in $slots" class="slot-form-footer-container">

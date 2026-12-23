@@ -66,5 +66,9 @@ export {
 
     Lock                        as lock,
 
+    AtSign                      as 'at-sign',
+
+    Palette                     as palette,
+
     CircleQuestionMark,
 } from '@lucide/vue';

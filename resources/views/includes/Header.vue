@@ -132,7 +132,7 @@ export default {
     .auth-header-item-tooltip
         position: absolute
         background: var(--button-background)
-        left: calc(100% + 0.4rem)
+        left: calc(100% + 0.8rem)
         border-radius: $border-radius
         padding: 0.2rem 0.6rem
         color: var(--button-text)
@@ -144,5 +144,5 @@ export default {
         &:hover
             .auth-header-item-tooltip
                 opacity: 1
-                transform: translateX(0.4rem)
+                transform: translateX(0.6rem)
 </style>

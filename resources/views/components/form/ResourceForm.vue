@@ -85,7 +85,7 @@ export default {
 </template>
 
 <style lang="sass" scoped>
-:deep(.submit-button.button)
+:deep(.submit-button)
     width: 100%
 
 .divider-wrapper

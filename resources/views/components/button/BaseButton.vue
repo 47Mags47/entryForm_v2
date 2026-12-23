@@ -1,15 +1,21 @@
 <script>
+import Ico from '../other/Ico.vue'
+
 export default {
+    components: {
+        Ico
+    },
+
     props: {
-        class: {
-            type: String,
-            default: null,
-        },
         color: {
             type: String,
             default: null,
         },
         text: {
+            type: String,
+            default: null
+        },
+        ico: {
             type: String,
             default: null
         },
@@ -34,37 +40,26 @@ export default {
         },
     },
     slots: ["default"],
-    computed: {
-        getClasses() {
-            let classes = {
-                button: true,
-            };
-
-            if (this.color !== null) classes[`${this.color}-button`] = true;
-            if (this.active) classes['active'] = true;
-
-            if (this.class !== null) classes[this.class] = true;
-            if (this.disabled) classes['disabled'] = true;
-
-            return classes;
-        },
-    },
 };
 </script>
 
 <template>
     <button
-        :class="getClasses"
         :type="isSubmit ? 'submit' : 'button'"
         :disabled @click="onClick"
     >
-        <slot name="default"/>
         <span v-if="text"> {{ text }} </span>
+        <slot name="default"/>
+        <div class="ico-wrapper">
+            <Ico v-if="ico" :type="ico" />
+            <slot name="ico"    />
+        </div>
     </button>
 </template>
 
 <style lang="sass" scoped>
-.button
+button
+    position: relative
     display: flex
     justify-content: center
     align-items: center
@@ -88,8 +83,16 @@ export default {
         &:hover, &.active
             background: #ccc !important
             box-shadow: none !important
-    &.ico-button
-        width: 35px
-        height: 35px
-        padding: 8px
+
+    .ico-wrapper
+        position: absolute
+        width: fit-content
+
+        right: 1rem
+        top: 50%
+        transform: translateY(-50%)
+
+        :deep(.ico-container)
+            width: fit-content
+            height: 1.5rem
 </style>

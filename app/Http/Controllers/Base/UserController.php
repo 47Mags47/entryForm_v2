@@ -11,15 +11,27 @@ class UserController extends Controller
 {
     public function edit(User $user)
     {
-
+        return Inertia::render('base/users/edit', [
+            'user'  =>  fn()    =>  $user->toResource()
+        ]);
     }
 
     public function update(UserUpdateRequest $request, User $user)
     {
+        if ($request->hasFile('avatar')) {
+            $avatar = File::factory()->create([
+                'disk' => 'public',
+                'path' => 'avatars'
+            ]);
 
-    }
+            $request->file('avatar')->storeAs($avatar->path, $avatar->name, $avatar->disk);
 
-    public function show(User $user)
-    {
+            $avatar->setStatus('ok');
+            $user->update(['avatar_id' => $avatar?->id]);
+        }
+
+        $user->update($request->validated());
+
+        return redirect()->route('dashboard.index')->with('success', 'Запись успешно обновлена');
     }
 }

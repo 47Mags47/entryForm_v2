@@ -1,100 +1,43 @@
 <script>
-import { usePage } from '@inertiajs/vue3';
-import { ResourceForm, Ico } from '@components'
+import { usePage }                   from '@inertiajs/vue3';
+import { ResourceForm, Button, Ico } from '@components'
 
 export default {
     components: {
         ResourceForm,
+        Button,
         Ico
-    },
-
-    data() { return {} },
-    methods: {
-
     },
 
     computed: {
         current_user: () => usePage().props.current_user.data,
     },
-    watch: {},
+
+    methods: {
+        editDataClickHandler(e) {
+            router.get(route('users.edit', { user: this.current_user.id }))
+        },
+        changeDivisionClickHandler(e) {
+            router.get(route('auth.select-division.index'))
+        }
+    }
 }
 </script>
 
 <template>
-    <ResourceForm
-        :inputs="[
-            {
-                type: 'string',
-                name: 'first_name',
-                label: '* Имя',
-                value: this.current_user.first_name,
-            },
-            {
-                type: 'string',
-                name: 'last_name',
-                label: 'Фамилия',
-                value: this.current_user.last_name,
-            },
-            {
-                type: 'string',
-                name: 'middle_name',
-                label: 'Отчество',
-                value: this.current_user.middle_name,
-            },
-            {
-                type: 'string',
-                name: 'full_name',
-                label: '* Отображаемое имя',
-                value: this.current_user.full_name,
-                readonly: true
-            },
-            {
-                type: 'string',
-                name: 'email',
-                label: 'почта',
-                value: this.current_user.email,
-                readonly: true
-            },
-            {
-                type: 'string',
-                name: 'division',
-                label: 'организация',
-                value: this.current_user.current_division?.name,
-                readonly: true
-            },
-        ]"
-    >
-        <template #header>
-            <section class="header-wrapper">
-                <div class="avatar">
-                    <Ico type="user" />
-                </div>
-                <div class="header">
-                    <span>
-                        Личный кабинет
-                    </span>
-                </div>
-            </section>
+    <ResourceForm header="Личный кабинет">
+        <template #content>
+            <Button type="main" text="Редактировать данные" ico="pen"        @click="editDataClickHandler"/>
+            <Button type="main" text="Сменить почту"        ico="at-sign"    @click=""/>
+            <Button type="main" text="Сменить пароль"       ico="lock"       @click=""/>
+            <Button type="main" text="Сменить организацию"  ico="building2"  @click="changeDivisionClickHandler"/>
+            <Button type="main" text="Сменить тему"         ico="palette"    @click=""/>
         </template>
     </ResourceForm>
 </template>
 
 <style lang="sass" scoped>
-.header-wrapper
-    display: grid
-    grid-template-columns: 150px minmax(0, 1fr)
-    align-items: center
-
-    .avatar, .header
-        padding: 5px
-
-    .avatar
-        position: realtive
-        border: var(--border)
-        border-radius: 100%
-        overflow: hidden
-
-    .header
-        white-space: nowrap
-
+:deep(.slot-form-content-container button)
+    width: 100%
 </style>
+

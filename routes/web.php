@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Base\DashboardController;
+use App\Http\Controllers\Base\UserController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -22,19 +24,18 @@ Route::middleware('guest')->group(function () {
 
 ### AUTH
 ##################################################
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'current.division'])->group(function () {
     Route::name('auth.')->group(function () {
         Route::post('/auth/logout',                                          [App\Http\Controllers\Auth\UserController::class,  'logout'])->name('user.logout');
         Route::resource('/auth/select-division',                             App\Http\Controllers\Auth\SelectDivisionController::class)->only('index', 'store');
     });
 
+    Route::resource('/users',                                                App\Http\Controllers\Base\UserController::class)->only('edit', 'update');
 
     Route::name('administrate.')->prefix('/administrate')->group(function () {
-        Route::resource('/divisions',                                            App\Http\Controllers\Administrate\DivisionController::class)->except('show');
-        Route::resource('/cities',                                               App\Http\Controllers\Administrate\CityController::class)->except('show');
+        Route::resource('/divisions',                                        App\Http\Controllers\Administrate\DivisionController::class)->except('show');
+        Route::resource('/cities',                                           App\Http\Controllers\Administrate\CityController::class)->except('show');
     });
 
-    Route::middleware('current.division')->group(function () {
-        Route::get('/dashboard',                                             fn() => Inertia::render('dashboard/index'))->name('dashboard.index');
-    });
+    Route::resource('/dashboard',                                            App\Http\Controllers\Base\DashboardController::class)->only('index');
 });
